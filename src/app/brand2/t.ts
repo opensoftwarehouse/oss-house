@@ -2,40 +2,80 @@ export default {
   meta: {
     title: { en: "Brand 2", pt: "Marca 2" },
     description: {
-      en: "Three versions of the OSS House landing, each with the same thirteen real projects.",
-      pt: "Três versões da landing da OSS House, cada uma com os mesmos treze projetos reais.",
+      en: "Three proposals for the OSS House landing, built from the owner's references, each with the same thirteen real projects.",
+      pt: "Três propostas pra landing da OSS House, feitas a partir das referências do dono, cada uma com os mesmos treze projetos reais.",
     },
   },
   skip: { en: "Skip to content", pt: "Pular para o conteúdo" },
-  index: {
-    title: { en: "Brand 2: three versions", pt: "Marca 2: três versões" },
-    lead: {
-      en: "Three different worlds for the OSS House landing, each with the same thirteen real projects. Pick one; it becomes the site.",
-      pt: "Três mundos diferentes pra landing da OSS House, cada um com os mesmos treze projetos reais. Escolha um; ele vira o site.",
+  board: {
+    title: { en: "Landing · three proposals", pt: "Landing · três propostas" },
+    problem: {
+      en: "The first round invented metaphors (drawing set, record label, tube) and ignored the references. These three follow them: real product shots, tight sans headlines, rounded cards, numbers with dividers.",
+      pt: "A primeira rodada inventou metáforas (prancha, disco, válvula) e ignorou as referências. Estas três seguem as refs: print real dos produtos, headline sans apertada, cards arredondados, números com divisórias.",
     },
-    open: { en: "Open", pt: "Abrir" },
-  },
-  versions: {
-    nav: { en: "Versions", pt: "Versões" },
-    drawing: {
-      name: { en: "Drawing set", pt: "Prancha" },
-      thesis: {
-        en: "Drafting paper and title blocks. Each project is a sheet with its flow drawn and its commits measured.",
-        pt: "Papel de desenho e carimbo. Cada projeto é uma folha, com o fluxo desenhado e os commits medidos.",
+    recommended: {
+      en: "Recommended: A, because it leads with the products running, which is the proof a company hiring needs, and it is the closest to cal.com and chatwoot.",
+      pt: "Recomendo a A: abre com os produtos rodando, que é a prova que uma empresa contratando precisa, e é a mais próxima de cal.com e chatwoot.",
+    },
+    current: { en: "Current: /brand", pt: "Atual: /brand" },
+    open: { en: "Open full page", pt: "Abrir página inteira" },
+    good: { en: "Good at", pt: "Bom em" },
+    cost: { en: "Costs", pt: "Custa" },
+    shared: {
+      en: "All three share: the same 13 projects, real screenshots, GitHub numbers from 4 Dec 2026, en + pt.",
+      pt: "As três têm: os mesmos 13 projetos, prints reais, números do GitHub de 4 dez 2026, en + pt.",
+    },
+    options: {
+      a: {
+        name: { en: "A · Showcase", pt: "A · Vitrine" },
+        refs: {
+          en: "cal.com + chatwoot + kitesurf",
+          pt: "cal.com + chatwoot + kitesurf",
+        },
+        idea: {
+          en: "Light. Centred headline with chips between the words, a browser window with the real product inside a gradient panel, tabs to switch projects, a bento of cards.",
+          pt: "Claro. Headline centralizada com chips no meio, janela de navegador com o produto real dentro de um painel em degradê, abas pra trocar de projeto, grade de cards.",
+        },
+        good: {
+          en: "Shows the work in the first viewport; familiar to anyone who buys software.",
+          pt: "Mostra o trabalho já na primeira dobra; familiar pra quem compra software.",
+        },
+        cost: {
+          en: "The most conventional of the three.",
+          pt: "A mais convencional das três.",
+        },
       },
-    },
-    label: {
-      name: { en: "Label", pt: "Selo" },
-      thesis: {
-        en: "A record label in signal yellow. Each project is a release with a generated sleeve and a catalogue number.",
-        pt: "Um selo de discos em amarelo sinal. Cada projeto é um lançamento com capa gerada e número de catálogo.",
+      b: {
+        name: { en: "B · Night", pt: "B · Noite" },
+        refs: { en: "0.security + Apple", pt: "0.security + Apple" },
+        idea: {
+          en: "Dark. Headline beside the particle mark, numbers with dividers, a carousel of large rounded cards, every project in a findings-style list.",
+          pt: "Escuro. Headline ao lado do logo de partículas, números com divisórias, carrossel de cards grandes arredondados, todos os projetos numa lista estilo achados.",
+        },
+        good: {
+          en: "Keeps the particle mark and the dark brand; feels technical and premium.",
+          pt: "Mantém o logo de partículas e a marca escura; parece técnico e premium.",
+        },
+        cost: {
+          en: "Screenshots of light sites stand out against the black.",
+          pt: "Prints de sites claros saltam no preto.",
+        },
       },
-    },
-    tube: {
-      name: { en: "Tube", pt: "Válvula" },
-      thesis: {
-        en: "A cathode tube at night. Every name is there unlit; one burns orange at a time.",
-        pt: "Uma válvula à noite. Todo nome está lá apagado; um acende em laranja por vez.",
+      c: {
+        name: { en: "C · Notebook (bolder)", pt: "C · Caderno (mais ousada)" },
+        refs: { en: "FreeHand + chatwoot", pt: "FreeHand + chatwoot" },
+        idea: {
+          en: "Graph paper. Handwritten title with a red circle, highlighter headings, a hatched chart of commits per project, each project as a case with its screenshot.",
+          pt: "Papel quadriculado. Título à mão com círculo vermelho, títulos com marca-texto, gráfico hachurado de commits por projeto, cada projeto como um caso com print.",
+        },
+        good: {
+          en: "Nobody else in the category looks like this; the numbers become the story.",
+          pt: "Ninguém da categoria parece com isso; os números viram a história.",
+        },
+        cost: {
+          en: "Playful tone; a serious buyer may read it as less corporate.",
+          pt: "Tom brincalhão; um comprador mais sério pode achar pouco corporativo.",
+        },
       },
     },
   },
@@ -54,12 +94,48 @@ export default {
     projects: { en: "Projects", pt: "Projetos" },
     people: { en: "People", pt: "Pessoas" },
     rust: { en: "In Rust", pt: "Em Rust" },
+    open: { en: "Open source", pt: "Código aberto" },
     snapshot: {
       en: "GitHub numbers from 4 Dec 2026: stars, and commits on the main branch.",
       pt: "Números do GitHub em 4 dez 2026: estrelas e commits no branch principal.",
     },
-    github: { en: "See it all on GitHub", pt: "Ver tudo no GitHub" },
+    github: { en: "GitHub", pt: "GitHub" },
+    contact: { en: "Talk to us", pt: "Fale com a gente" },
+    seeProjects: { en: "See the projects", pt: "Ver os projetos" },
+    madeWith: { en: "Built with", pt: "Feito com" },
     and: { en: "and", pt: "e" },
+    pill: {
+      en: "13 projects · 12 open source",
+      pt: "13 projetos · 12 com código aberto",
+    },
+    h1a: { en: "We build", pt: "A gente constrói" },
+    h1b: { en: "software and leave the", pt: "software e deixa o" },
+    h1c: { en: "code in the open.", pt: "código à vista." },
+    lead: {
+      en: "OSS House is a two-person software house. We build products for other companies and keep our own in the open, so you can read the code before you hire us.",
+      pt: "A OSS House é uma casa de software de duas pessoas. Fazemos produto pra outras empresas e mantemos o nosso aberto: dá pra ler o código antes de contratar.",
+    },
+    projectsTitle: {
+      en: "Everything we have built, running.",
+      pt: "Tudo o que a gente já fez, rodando.",
+    },
+    projectsLead: {
+      en: "Thirteen projects, from typed i18n to remote desktop with no server. Each with its code, its authors and its real numbers.",
+      pt: "Treze projetos, de i18n tipado a acesso remoto sem servidor. Cada um com código, autores e números reais.",
+    },
+    closeTitle: {
+      en: "Your product could be the next one.",
+      pt: "Seu produto pode ser o próximo.",
+    },
+    closeLead: {
+      en: "Tell us what you need to build. The code stays in the open from the first commit to the deploy.",
+      pt: "Conta o que você precisa construir. O código fica à vista do primeiro commit ao deploy.",
+    },
+    serverlessCount: {
+      en: "with no server in the middle",
+      pt: "sem servidor no meio",
+    },
+    tabs: { en: "Projects with a site", pt: "Projetos com site" },
   },
   projects: {
     "better-intl": {
@@ -232,93 +308,51 @@ export default {
       },
     },
   },
-  drawing: {
-    h1a: { en: "Software built", pt: "Software feito" },
-    h1mark: { en: "in the open", pt: "à vista" },
-    h1b: { en: ", sheet by sheet.", pt: ", folha por folha." },
-    lead: {
-      en: "OSS House builds software for other companies and keeps its own in the open. Thirteen projects by two people, each drawn here with its real numbers.",
-      pt: "A OSS House faz software pra outras empresas e mantém o próprio aberto. Treze projetos de duas pessoas, cada um desenhado aqui com os números reais.",
-    },
-    cta: { en: "See the sheets", pt: "Ver as folhas" },
-    markNote: {
-      en: "same stroke since day one",
-      pt: "mesmo traço desde o 1º dia",
-    },
-    sheet: { en: "Sheet", pt: "Folha" },
-    project: { en: "Project", pt: "Projeto" },
-    drawn: { en: "Drawn by", pt: "Desenho" },
-    date: { en: "Date", pt: "Data" },
-    scale: { en: "Scale", pt: "Escala" },
-    lang: { en: "Language", pt: "Linguagem" },
-    cover: { en: "Cover", pt: "Capa" },
-    indexTitle: { en: "Sheet index", pt: "Índice de folhas" },
-    indexLead: {
-      en: "Every project is a sheet: what it does, how it flows, who drew it. Pick one.",
-      pt: "Cada projeto é uma folha: o que faz, como flui, quem desenhou. Escolha uma.",
-    },
-    measure: { en: "commits measured", pt: "commits medidos" },
-    closeTitle: {
-      en: "Your project is the next sheet.",
-      pt: "Seu projeto é a próxima folha.",
-    },
-    closeLead: {
-      en: "We read the problem, draw it with you and build it where you can watch every commit.",
-      pt: "A gente lê o problema, desenha junto com você e constrói onde dá pra ver cada commit.",
-    },
-    approved: { en: "approved?", pt: "aprovado?" },
+  a: {
+    nav: { en: "Projects", pt: "Projetos" },
   },
-  label: {
-    h1a: { en: "Thirteen releases,", pt: "Treze lançamentos," },
-    h1b: { en: "two producers,", pt: "dois produtores," },
-    h1c: { en: "one label.", pt: "um selo." },
-    lead: {
-      en: "OSS House is a software house: it builds for other companies and releases its own, in the open. This is the catalogue, in release order.",
-      pt: "A OSS House é uma casa de software: faz pra outras empresas e lança o próprio, aberto. Este é o catálogo, em ordem de lançamento.",
+  b: {
+    h1: { en: "Two people.", pt: "Duas pessoas." },
+    h1b: {
+      en: "Thirteen projects in the open.",
+      pt: "Treze projetos à vista.",
     },
-    deck: { en: "On the deck", pt: "No toca-discos" },
-    side: { en: "Side A", pt: "Lado A" },
-    crate: { en: "The crate", pt: "O caixote" },
-    discography: { en: "Discography", pt: "Discografia" },
-    discographyLead: {
-      en: "Release order is the order the repos were created. Format is the language it is pressed in.",
-      pt: "A ordem é a data em que cada repo nasceu. O formato é a linguagem em que foi prensado.",
+    statement: {
+      en: "From typed i18n to remote desktop with no server, built and kept by the same two hands.",
+      pt: "De i18n tipado a acesso remoto sem servidor, feitos e mantidos pelas mesmas duas mãos.",
     },
-    cat: { en: "Cat. no.", pt: "Cat." },
-    title: { en: "Title", pt: "Título" },
-    artist: { en: "Artist", pt: "Artista" },
-    format: { en: "Format", pt: "Formato" },
-    released: { en: "Released", pt: "Lançado" },
-    play: { en: "Put on the deck", pt: "Pôr pra tocar" },
-    closeTitle: {
-      en: "Got a project? Send the demo.",
-      pt: "Tem um projeto? Manda a demo.",
+    highlights: {
+      en: "Start with the highlights.",
+      pt: "Comece pelos destaques.",
     },
-    closeLead: {
-      en: "Client work goes out on the same label: same producers, same standards, the code in the open.",
-      pt: "Trabalho de cliente sai pelo mesmo selo: mesmos produtores, mesmo padrão, o código à vista.",
-    },
+    prev: { en: "Previous project", pt: "Projeto anterior" },
+    next: { en: "Next project", pt: "Próximo projeto" },
+    goto: { en: "Go to", pt: "Ir para" },
+    list: { en: "Every project", pt: "Todos os projetos" },
+    clone: { en: "Copy", pt: "Copiar" },
+    copied: { en: "Copied", pt: "Copiado" },
   },
-  tube: {
-    h1: {
-      en: "Thirteen projects in the glass. One lit at a time.",
-      pt: "Treze projetos no vidro. Um aceso por vez.",
+  c: {
+    title: { en: "From sketch to", pt: "Do rascunho ao" },
+    titleCircle: { en: "ship", pt: "deploy" },
+    subtitle: {
+      en: "OSS House: two people, thirteen projects, all in the open",
+      pt: "OSS House: duas pessoas, treze projetos, código à vista",
     },
-    lead: {
-      en: "OSS House builds software for other companies and keeps its own open. Point at a name to light it.",
-      pt: "A OSS House faz software pra outras empresas e mantém o próprio aberto. Aponte um nome pra acender.",
+    affiliation: {
+      en: "OSS House · December 2026",
+      pt: "OSS House · Dezembro de 2026",
     },
-    pause: { en: "Pause the tube", pt: "Pausar a válvula" },
-    resume: { en: "Resume the tube", pt: "Retomar a válvula" },
-    panelTitle: { en: "The panel", pt: "O painel" },
-    panelLead: {
-      en: "Every name is always there, unlit. Light one to read it.",
-      pt: "Todo nome está sempre lá, apagado. Acenda um pra ler.",
+    numbers: { en: "The numbers", pt: "Os números" },
+    chartTitle: { en: "Commits per project", pt: "Commits por projeto" },
+    chartLegendPair: { en: "made by both", pt: "feito a dois" },
+    chartLegendOther: { en: "house and solo", pt: "da casa e solo" },
+    chartNote: {
+      en: "Commits on the main branch, in the order the repos were created.",
+      pt: "Commits no branch principal, na ordem em que os repos nasceram.",
     },
-    closeTitle: { en: "Light the next one.", pt: "Acenda o próximo." },
-    closeLead: {
-      en: "Bring us the product. We build it in the open, with the same hands.",
-      pt: "Traga o produto. A gente constrói aberto, com as mesmas mãos.",
-    },
+    chartCallout: { en: "171 commits, in 6 days", pt: "171 commits em 6 dias" },
+    cases: { en: "The projects, up close", pt: "Os projetos, de perto" },
+    closeTitle: { en: "Shall we draw yours?", pt: "Bora desenhar o seu?" },
   },
 };

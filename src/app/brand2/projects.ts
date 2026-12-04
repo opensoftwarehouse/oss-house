@@ -24,7 +24,16 @@ export type Project = {
   serverless?: boolean;
   /** the repo is not public yet: no link */
   private?: boolean;
+  /** a real capture of the product: its site, or a screenshot from its repo */
+  shot?: { src: string; w: number; h: number; host: string };
 };
+
+const site = (name: string, host: string) => ({
+  src: `/brand2/shots/${name}.webp`,
+  w: 1440,
+  h: 900,
+  host,
+});
 
 export type ProjectId =
   | "better-intl"
@@ -55,6 +64,7 @@ export const projects: Project[] = [
   },
   {
     id: "echo",
+    shot: site("echo", "useecho.dev"),
     name: "echo",
     repo: "luannzin/echo",
     site: "https://useecho.dev",
@@ -68,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     id: "converter-hub",
+    shot: site("converter-hub", "convert-hub-web.vercel.app"),
     name: "Converter Hub",
     repo: "di0rio/Converter-Hub",
     site: "https://convert-hub-web.vercel.app",
@@ -93,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     id: "cd-ui",
+    shot: site("cd-ui", "cd-ui.vercel.app"),
     name: "cd-ui",
     repo: "di0rio/cd-ui",
     site: "https://cd-ui.vercel.app",
@@ -105,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     id: "cd-skills",
+    shot: site("cd-skills", "cd-skills.vercel.app"),
     name: "cd-skills",
     repo: "di0rio/cd-skills",
     site: "https://cd-skills.vercel.app",
@@ -117,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     id: "oss-house",
+    shot: site("oss-house", "oss-house / brand"),
     name: "oss-house",
     repo: "opensoftwarehouse/oss-house",
     group: "house",
@@ -152,6 +166,7 @@ export const projects: Project[] = [
   },
   {
     id: "deskline",
+    shot: site("deskline", "deskline.luannzin.com"),
     name: "deskline",
     repo: "luannzin/deskline",
     site: "https://deskline.luannzin.com",
@@ -165,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     id: "sightline",
+    shot: site("sightline", "sightline.luannzin.com"),
     name: "sightline",
     repo: "luannzin/sightline",
     site: "https://sightline.luannzin.com",
@@ -178,6 +194,7 @@ export const projects: Project[] = [
   },
   {
     id: "hostline",
+    shot: site("hostline", "hostline.luannzin.com"),
     name: "hostline",
     repo: "luannzin/hostline",
     site: "https://hostline.luannzin.com",
@@ -191,6 +208,7 @@ export const projects: Project[] = [
   },
   {
     id: "facet",
+    shot: { src: "/brand2/shots/facet.webp", w: 1180, h: 760, host: "Facet" },
     name: "facet",
     repo: "di0rio/facet",
     group: "pair",

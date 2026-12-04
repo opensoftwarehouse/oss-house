@@ -238,8 +238,10 @@ One bar per logo track on a 1px rule: bars at 22% ink, 72% once done, Signal Yel
 
 - **2026-12-04: `/brand2` explores three replacement directions.** The owner asked for new ideas that mix six references (chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, Apple's MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand) and show real projects. Built as three routes so they can be compared live: `drawing` (drafting paper, title blocks, yellow highlighter, Kalam redlines), `label` (signal-yellow record label, Bricolage Grotesque, generated sleeves), `tube` (blue-black cathode tube, ghost names, one struck in orange, Big Shoulders). Each page re-declares the seeds in its own `[data-scheme]` scope; nothing in the Signal system above changed. Why: the owner wants to see distinct worlds before choosing, and the real project list (13 repos, GitHub numbers from 2026-12-04) replaces the "sample" landing.
 
+- **2026-12-04: the first `/brand2` round was rejected and replaced.** The owner found all three versions ugly and said they ignored the references. The metaphors (drawing set, record label, cathode tube) came from an anti-convention roll that overrode the pinned references. Round two follows the references' own language: real product captures in browser windows, tight sans headlines, rounded cards with interfaces in them, numbers between dividers. It is a board at `/brand2` with A (showcase: cal.com, chatwoot, kitesurf), B (night: 0.security, Apple) and C (notebook: FreeHand, chatwoot). Why: references the owner pins outrank any generator that is meant to avoid the category look.
+
 ## Open questions
 
-- Which `/brand2` version becomes the site. The chosen one rewrites this file; the other two are deleted.
+- Which `/brand2` proposal (A, B or C) becomes the site. The chosen one rewrites this file, and the board and the other two are deleted.
 - Contact channel: no email or form is decided, so every `/brand2` CTA points to the GitHub organization.
 - Light and dark: each `/brand2` version is fixed to its own scene; theme support is decided after the pick.

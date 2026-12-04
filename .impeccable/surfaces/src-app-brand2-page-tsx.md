@@ -7,7 +7,7 @@ related_targets: ["src/app/brand2/drawing/page.tsx","src/app/brand2/label/page.t
 
 ## Scope
 
-`/brand2`, mode: Persuade. An exploration round for the OSS House landing: three complete, structurally different versions (`/brand2/drawing`, `/brand2/label`, `/brand2/tube`), each a first viewport, the real project list and a close. The owner picks one; the pick becomes the build. Owner's references, to be mixed in every version: chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, apple.com MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand. Not indexed.
+`/brand2`, mode: Persuade. An exploration round for the OSS House landing: a board with three proposals (`/brand2/a`, `/brand2/b`, `/brand2/c`), each a first viewport, the real project list and a close. The owner picks one; the pick becomes the build. Owner's references, to be mixed in every version: chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, apple.com MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand. Not indexed.
 
 ## Audience and job
 
@@ -15,15 +15,15 @@ Companies hiring (founders, CTOs) first, developers second. Job: believe OSS Hou
 
 ## Direction contract
 
-THESIS: Three worlds, one truth: two people's open work, shown as the thing itself. Refuses the dark hero with a code block, a logo strip and service cards.
+THESIS: The owner's references, played straight: the products themselves, running, are the proof. Refuses invented metaphors.
 
-OWN-WORLD: drawing: drafting paper, graphite, zone frame, title blocks, yellow highlighter and hand redlines in Kalam. label: signal-yellow drenched record label, Bricolage Grotesque, generative sleeves, catalog numbers. tube: blue-black, bronze gauze, ghost names, one struck in cathode orange, Big Shoulders.
+OWN-WORLD: A: white, Geist 650 tight, rounded 22px grey cards, gradient panel (yellow to violet) holding a browser window. B: near-black, Geist 500, particle mark, dividers, 28px highlight cards, findings list. C: graph paper, Caveat plus Newsreader, red circle, yellow highlighter, hatched chart.
 
-STORY: Visitor sees the mechanism (sheet, sleeve, struck name), reads the 13 projects with real facts, reaches the contact.
+STORY: See a real product, read the thirteen projects with real numbers, reach the contact.
 
-FIRST VIEWPORT: drawing: zone-framed sheet, headline with highlighter, logo construction drawing, title block of real totals. label: headline with inline sleeves, a crate of 13 sleeves. tube: all names stacked as ghosts, one struck, nixie counters.
+FIRST VIEWPORT: A: pill, centred headline with a screenshot chip and a repo chip, two buttons, the gradient panel starting below. B: headline left, particle mark right, buttons. C: handwritten title with the circled word, subtitle, authors line, links.
 
-FORM: assigned grounded candidate 3 (drawing set), own candidate 2 (record label, chosen over candidate 1 pull request page for the owner's "new ideas" steer), competitive challenger operate-b-struck-cathode-gauze. Seed 90cb616e. Code-led (no image generation).
+FORM: three proposals on one board after the first round (seed 90cb616e) was rejected. Code-led.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
