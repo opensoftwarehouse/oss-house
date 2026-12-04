@@ -239,37 +239,6 @@
   color: oklch(0.75 0.02 90);
 }
 
-/* Version switcher */
-.vnav {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--vn-bg, oklch(0 0 0 / 0.05));
-  & a {
-    display: inline-grid;
-    place-items: center;
-    min-width: 30px;
-    height: 26px;
-    padding-inline: 8px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--vn-ink, oklch(0.45 0 0));
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
-  }
-  & a:hover {
-    color: var(--vn-on, oklch(0.15 0 0));
-  }
-  & a[aria-current] {
-    background: var(--vn-on, oklch(0.15 0 0));
-    color: var(--vn-on-ink, white);
-  }
-}
-
 .gh-mark {
   width: 1em;
   height: 1em;

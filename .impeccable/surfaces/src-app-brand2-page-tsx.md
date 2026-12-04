@@ -2,33 +2,33 @@
 version: 1
 slug: "src-app-brand2-page-tsx"
 primary_target: "src/app/brand2/page.tsx"
-related_targets: ["src/app/brand2/drawing/page.tsx","src/app/brand2/label/page.tsx","src/app/brand2/tube/page.tsx"]
+related_targets: ["src/app/brand2/brand2.css","src/app/brand2/tiles.tsx","src/app/brand2/house.tsx","src/app/brand2/carousel.tsx","src/app/brand2/t.ts"]
 ---
 
 ## Scope
 
-`/brand2`, mode: Persuade. An exploration round for the OSS House landing: a board with three proposals (`/brand2/a`, `/brand2/b`, `/brand2/c`), each a first viewport, the real project list and a close. The owner picks one; the pick becomes the build. Owner's references, to be mixed in every version: chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, apple.com MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand. Not indexed.
+`/brand2`, mode: Persuade. The OSS House landing built from proposal B (night: 0.security plus Apple's MacBook Pro page), picked by the owner after two rounds. One page, dark only, en + pt. Not indexed.
 
 ## Audience and job
 
-Companies hiring (founders, CTOs) first, developers second. Job: believe OSS House can build their product because its work is in the open, then get in touch. Proof: 13 real projects by di0rio and luannzin (org, pair, solo), GitHub facts snapshot 2026-12-04. en + pt. Logo kept.
+Companies hiring (founders, CTOs) first, developers second. Job: believe OSS House can build their product because its work is in the open, then get in touch. Proof: 13 real projects by di0rio and luannzin (org, pair, solo), GitHub facts snapshot 2026-12-04. Logo kept.
 
 ## Direction contract
 
 THESIS: The owner's references, played straight: the products themselves, running, are the proof. Refuses invented metaphors.
 
-OWN-WORLD: A: white, Geist 650 tight, rounded 22px grey cards, gradient panel (yellow to violet) holding a browser window. B: near-black, Geist 500, particle mark, dividers, 28px highlight cards, findings list. C: graph paper, Caveat plus Newsreader, red circle, yellow highlighter, hatched chart.
+OWN-WORLD: near-black, Geist 500 set tight, the particle mark, numbers between dividers, numbered tiles with small product windows on a dithered field, a dotted isometric house beside capability chips, 28px highlight cards with a pill pager, a findings-style project list. One yellow and one orange accent.
 
-STORY: See a real product, read the thirteen projects with real numbers, reach the contact.
+STORY: headline and mark; statement, three numbers, the stack; facet's chat window; six tiles, one per front (libs, desktop, realtime, terminal, browser, data); highlights; the house with its chips; every project; FAQ; close with the clone line; footer.
 
-FIRST VIEWPORT: A: pill, centred headline with a screenshot chip and a repo chip, two buttons, the gradient panel starting below. B: headline left, particle mark right, buttons. C: handwritten title with the circled word, subtitle, authors line, links.
+FIRST VIEWPORT: headline left, particle mark right (no dotted disc behind it), two buttons, the lead.
 
-FORM: three proposals on one board after the first round (seed 90cb616e) was rejected. Code-led.
+FORM: code-led, one page. Every tile window shows facts from the project's README, nothing invented.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: checked at 390, 768, 1024, 1280 and 1440 with no horizontal overflow; detector clean apart from palette advisories; DESIGN.md decision logged.
 
 ## Unresolved
 
-- Which version wins; then DESIGN.md is rewritten for it.
+- Whether `/brand2` replaces the home page; then DESIGN.md is rewritten for this palette.
 - Contact channel (no email decided); CTAs point to the GitHub org.
-- Light/dark per version: each world is fixed to its own scene for now.
+- Light scene, only if it becomes the home page.

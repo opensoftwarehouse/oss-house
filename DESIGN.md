@@ -240,8 +240,10 @@ One bar per logo track on a 1px rule: bars at 22% ink, 72% once done, Signal Yel
 
 - **2026-12-04: the first `/brand2` round was rejected and replaced.** The owner found all three versions ugly and said they ignored the references. The metaphors (drawing set, record label, cathode tube) came from an anti-convention roll that overrode the pinned references. Round two follows the references' own language: real product captures in browser windows, tight sans headlines, rounded cards with interfaces in them, numbers between dividers. It is a board at `/brand2` with A (showcase: cal.com, chatwoot, kitesurf), B (night: 0.security, Apple) and C (notebook: FreeHand, chatwoot). Why: references the owner pins outrank any generator that is meant to avoid the category look.
 
+- **2026-12-04: B wins, and `/brand2` becomes one page.** The owner picked B (night: 0.security, Apple) and asked for more on it, pointing at three 0.security patterns: numbered tiles with a small product window on a dithered field, a large app window, and an isometric dithered building beside a list of chips. A, C, the board and the version switcher are deleted. The page now runs: headline and particle mark, a statement with three numbers and the stack, facet's chat window, six tiles (better-intl, facet, deskline, partyline, Converter Hub, garden-log; every window shows facts from the project's README), the highlight carousel, a dotted house drawn on canvas beside eight capability chips, the project list, an FAQ, the close and a footer with link columns. The dotted disc behind the hero mark is gone (the owner disliked it), and the list keeps every row on its grid from 320px up. Why: the owner liked B's world but found it thin and broken in places.
+
 ## Open questions
 
-- Which `/brand2` proposal (A, B or C) becomes the site. The chosen one rewrites this file, and the board and the other two are deleted.
+- Whether `/brand2` replaces the home page. If it does, this file is rewritten for its night palette (near-black, one yellow and one orange accent), which today lives only in `brand2.css`.
 - Contact channel: no email or form is decided, so every `/brand2` CTA points to the GitHub organization.
-- Light and dark: each `/brand2` version is fixed to its own scene; theme support is decided after the pick.
+- Light and dark: `/brand2` is dark only; a light scene is decided if it becomes the home page.

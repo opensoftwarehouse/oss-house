@@ -3,8 +3,8 @@
 import { Check, ChevronLeft, ChevronRight, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { t } from "@/i18n/generated";
-import { Shot } from "../_shared/shot";
-import type { Project } from "../projects";
+import { Shot } from "./_shared/shot";
+import type { Project } from "./projects";
 
 type Labels = typeof t.app.brand2;
 
@@ -19,7 +19,7 @@ export function Highlights({
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
-  const B = labels.b;
+  const B = labels.page;
 
   useEffect(() => {
     const el = track.current;
@@ -42,9 +42,11 @@ export function Highlights({
     const el = track.current;
     const card = el?.children[Math.max(0, Math.min(projects.length - 1, i))];
     if (el && card instanceof HTMLElement) {
+      // scrollTo is outside CSS, so it has to honour reduced motion itself
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollTo({
         left: card.offsetLeft - el.offsetLeft,
-        behavior: "smooth",
+        behavior: still ? "auto" : "smooth",
       });
     }
   };
@@ -106,7 +108,13 @@ export function CloneLine({ labels }: { labels: Labels }) {
       <button
         type="button"
         onClick={async () => {
-          await navigator.clipboard.writeText(command);
+          // the clipboard is missing on plain http and can be refused; then
+          // the command stays on screen to copy by hand
+          try {
+            await navigator.clipboard.writeText(command);
+          } catch {
+            return;
+          }
           setDone(true);
           window.setTimeout(() => setDone(false), 1600);
         }}
@@ -116,7 +124,7 @@ export function CloneLine({ labels }: { labels: Labels }) {
         ) : (
           <Copy className="size-3.5" strokeWidth={2} aria-hidden />
         )}
-        {done ? labels.b.copied : labels.b.clone}
+        {done ? labels.page.copied : labels.page.clone}
       </button>
     </div>
   );

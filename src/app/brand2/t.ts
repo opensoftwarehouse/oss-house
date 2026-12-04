@@ -1,84 +1,12 @@
 export default {
   meta: {
-    title: { en: "Brand 2", pt: "Marca 2" },
+    title: { en: "OSS House", pt: "OSS House" },
     description: {
-      en: "Three proposals for the OSS House landing, built from the owner's references, each with the same thirteen real projects.",
-      pt: "Três propostas pra landing da OSS House, feitas a partir das referências do dono, cada uma com os mesmos treze projetos reais.",
+      en: "OSS House is a two-person software house. Thirteen projects, twelve of them open source.",
+      pt: "A OSS House é uma casa de software de duas pessoas. Treze projetos, doze com código aberto.",
     },
   },
   skip: { en: "Skip to content", pt: "Pular para o conteúdo" },
-  board: {
-    title: { en: "Landing · three proposals", pt: "Landing · três propostas" },
-    problem: {
-      en: "The first round invented metaphors (drawing set, record label, tube) and ignored the references. These three follow them: real product shots, tight sans headlines, rounded cards, numbers with dividers.",
-      pt: "A primeira rodada inventou metáforas (prancha, disco, válvula) e ignorou as referências. Estas três seguem as refs: print real dos produtos, headline sans apertada, cards arredondados, números com divisórias.",
-    },
-    recommended: {
-      en: "Recommended: A, because it leads with the products running, which is the proof a company hiring needs, and it is the closest to cal.com and chatwoot.",
-      pt: "Recomendo a A: abre com os produtos rodando, que é a prova que uma empresa contratando precisa, e é a mais próxima de cal.com e chatwoot.",
-    },
-    current: { en: "Current: /brand", pt: "Atual: /brand" },
-    open: { en: "Open full page", pt: "Abrir página inteira" },
-    good: { en: "Good at", pt: "Bom em" },
-    cost: { en: "Costs", pt: "Custa" },
-    shared: {
-      en: "All three share: the same 13 projects, real screenshots, GitHub numbers from 4 Dec 2026, en + pt.",
-      pt: "As três têm: os mesmos 13 projetos, prints reais, números do GitHub de 4 dez 2026, en + pt.",
-    },
-    options: {
-      a: {
-        name: { en: "A · Showcase", pt: "A · Vitrine" },
-        refs: {
-          en: "cal.com + chatwoot + kitesurf",
-          pt: "cal.com + chatwoot + kitesurf",
-        },
-        idea: {
-          en: "Light. Centred headline with chips between the words, a browser window with the real product inside a gradient panel, tabs to switch projects, a bento of cards.",
-          pt: "Claro. Headline centralizada com chips no meio, janela de navegador com o produto real dentro de um painel em degradê, abas pra trocar de projeto, grade de cards.",
-        },
-        good: {
-          en: "Shows the work in the first viewport; familiar to anyone who buys software.",
-          pt: "Mostra o trabalho já na primeira dobra; familiar pra quem compra software.",
-        },
-        cost: {
-          en: "The most conventional of the three.",
-          pt: "A mais convencional das três.",
-        },
-      },
-      b: {
-        name: { en: "B · Night", pt: "B · Noite" },
-        refs: { en: "0.security + Apple", pt: "0.security + Apple" },
-        idea: {
-          en: "Dark. Headline beside the particle mark, numbers with dividers, a carousel of large rounded cards, every project in a findings-style list.",
-          pt: "Escuro. Headline ao lado do logo de partículas, números com divisórias, carrossel de cards grandes arredondados, todos os projetos numa lista estilo achados.",
-        },
-        good: {
-          en: "Keeps the particle mark and the dark brand; feels technical and premium.",
-          pt: "Mantém o logo de partículas e a marca escura; parece técnico e premium.",
-        },
-        cost: {
-          en: "Screenshots of light sites stand out against the black.",
-          pt: "Prints de sites claros saltam no preto.",
-        },
-      },
-      c: {
-        name: { en: "C · Notebook (bolder)", pt: "C · Caderno (mais ousada)" },
-        refs: { en: "FreeHand + chatwoot", pt: "FreeHand + chatwoot" },
-        idea: {
-          en: "Graph paper. Handwritten title with a red circle, highlighter headings, a hatched chart of commits per project, each project as a case with its screenshot.",
-          pt: "Papel quadriculado. Título à mão com círculo vermelho, títulos com marca-texto, gráfico hachurado de commits por projeto, cada projeto como um caso com print.",
-        },
-        good: {
-          en: "Nobody else in the category looks like this; the numbers become the story.",
-          pt: "Ninguém da categoria parece com isso; os números viram a história.",
-        },
-        cost: {
-          en: "Playful tone; a serious buyer may read it as less corporate.",
-          pt: "Tom brincalhão; um comprador mais sério pode achar pouco corporativo.",
-        },
-      },
-    },
-  },
   common: {
     groups: {
       house: { en: "OSS House", pt: "OSS House" },
@@ -308,10 +236,7 @@ export default {
       },
     },
   },
-  a: {
-    nav: { en: "Projects", pt: "Projetos" },
-  },
-  b: {
+  page: {
     h1: { en: "Two people.", pt: "Duas pessoas." },
     h1b: {
       en: "Thirteen projects in the open.",
@@ -321,6 +246,71 @@ export default {
       en: "From typed i18n to remote desktop with no server, built and kept by the same two hands.",
       pt: "De i18n tipado a acesso remoto sem servidor, feitos e mantidos pelas mesmas duas mãos.",
     },
+    window: {
+      title: {
+        en: "From code to app, every day.",
+        pt: "Do código ao app, todo dia.",
+      },
+      lead: {
+        en: "facet runs the official Claude Code, Codex, Gemini, Grok, Cursor and OpenCode CLIs in one desktop window. Built by both of us, open on GitHub.",
+        pt: "O facet roda os CLIs oficiais do Claude Code, Codex, Gemini, Grok, Cursor e OpenCode numa janela só. Feito a dois, aberto no GitHub.",
+      },
+    },
+    tiles: {
+      title: { en: "What we build.", pt: "O que a gente constrói." },
+      lead: {
+        en: "Web, desktop, terminal and realtime. Each front has a real project behind it.",
+        pt: "Web, desktop, terminal e tempo real. Cada frente tem um projeto de verdade por trás.",
+      },
+      libs: {
+        title: { en: "Typed libraries", pt: "Bibliotecas tipadas" },
+        body: {
+          en: "File-based i18n for Next.js with types generated at build. It translates this site.",
+          pt: "i18n em arquivos pro Next.js, com tipos gerados no build. É o que traduz este site.",
+        },
+      },
+      desktop: {
+        title: { en: "Desktop apps", pt: "Apps de desktop" },
+        body: {
+          en: "A Rust and Tauri client that runs six AI CLIs in one window, on your own plans.",
+          pt: "Um cliente em Rust e Tauri que roda seis CLIs de IA numa janela, nos seus próprios planos.",
+        },
+      },
+      realtime: {
+        title: { en: "Realtime, no server", pt: "Tempo real sem servidor" },
+        body: {
+          en: "Remote desktop, screen sharing and localhost as a link, with no server of ours in the middle.",
+          pt: "Acesso remoto, tela compartilhada e localhost como link, sem servidor nosso no meio.",
+        },
+        steps: {
+          code: { en: "Type their code", pt: "Digite o código" },
+          accept: { en: "They accept", pt: "A pessoa aceita" },
+          see: { en: "See their screen", pt: "Veja a tela" },
+          control: { en: "Take control", pt: "Assuma o controle" },
+        },
+      },
+      terminal: {
+        title: { en: "Games in the terminal", pt: "Jogos no terminal" },
+        body: {
+          en: "A party game show in Rust: one hosts, friends join over the LAN or the internet.",
+          pt: "Um game show de festa em Rust: um abre a sala, os amigos entram pela LAN ou pela internet.",
+        },
+      },
+      browser: {
+        title: { en: "All in the browser", pt: "Tudo no navegador" },
+        body: {
+          en: "Converters for SQL dumps, spreadsheets, CSV, JSON and images that run in your browser. Nothing is uploaded.",
+          pt: "Conversores de SQL, planilha, CSV, JSON e imagem que rodam no seu navegador. Nada sobe.",
+        },
+      },
+      data: {
+        title: { en: "Data you can act on", pt: "Dados que viram ação" },
+        body: {
+          en: "Today's weather becomes liters per bed: (ET0 × Kc − rain) × area.",
+          pt: "O clima do dia vira litros por canteiro: (ET0 × Kc − chuva) × área.",
+        },
+      },
+    },
     highlights: {
       en: "Start with the highlights.",
       pt: "Comece pelos destaques.",
@@ -328,31 +318,87 @@ export default {
     prev: { en: "Previous project", pt: "Projeto anterior" },
     next: { en: "Next project", pt: "Próximo projeto" },
     goto: { en: "Go to", pt: "Ir para" },
+    house: {
+      title: { en: "One house, many fronts.", pt: "Uma casa, várias frentes." },
+      lead: {
+        en: "Two people covering web, desktop, terminal and realtime, always with the code in the open.",
+        pt: "Duas pessoas cobrindo web, desktop, terminal e tempo real, sempre com o código à vista.",
+      },
+      chips: {
+        open: { en: "Open source", pt: "Código aberto" },
+        web: { en: "Web · Next.js", pt: "Web · Next.js" },
+        desktop: { en: "Desktop · Tauri", pt: "Desktop · Tauri" },
+        terminal: { en: "Terminal · Rust", pt: "Terminal · Rust" },
+        realtime: { en: "Realtime · WebRTC", pt: "Tempo real · WebRTC" },
+        local: { en: "Local-first", pt: "Local-first" },
+        i18n: { en: "en + pt", pt: "en + pt" },
+        a11y: { en: "Accessible", pt: "Acessível" },
+      },
+    },
     list: { en: "Every project", pt: "Todos os projetos" },
+    faq: {
+      title: {
+        en: "Questions about OSS House",
+        pt: "Perguntas sobre a OSS House",
+      },
+      what: {
+        q: { en: "What is OSS House?", pt: "O que é a OSS House?" },
+        a: {
+          en: "A two-person software house, di0rio and luannzin. We build software for other companies and keep our own projects open source.",
+          pt: "Uma casa de software de duas pessoas, di0rio e luannzin. A gente faz software pra outras empresas e mantém projetos próprios em código aberto.",
+        },
+      },
+      code: {
+        q: {
+          en: "Can I read the code before hiring you?",
+          pt: "Dá pra ver o código antes de contratar?",
+        },
+        a: {
+          en: "Yes. 12 of the 13 projects are open on GitHub; the oss kanban stays private while it is a demo.",
+          pt: "Sim. 12 dos 13 projetos estão abertos no GitHub; o kanban oss fica privado enquanto é demo.",
+        },
+      },
+      stack: {
+        q: {
+          en: "What do you build with?",
+          pt: "Com que tecnologia vocês trabalham?",
+        },
+        a: {
+          en: "TypeScript, React and Next.js on the web; Rust and Tauri on the desktop and in the terminal; WebRTC for what is realtime.",
+          pt: "TypeScript, React e Next.js na web; Rust e Tauri no desktop e no terminal; WebRTC no que é tempo real.",
+        },
+      },
+      clients: {
+        q: {
+          en: "Do you build for other companies?",
+          pt: "Vocês fazem projeto pra outras empresas?",
+        },
+        a: {
+          en: "Yes, that is half of what we do. The other half is the projects on this page.",
+          pt: "Sim, é metade do que a gente faz. A outra metade são os projetos desta página.",
+        },
+      },
+      lang: {
+        q: { en: "Is the site bilingual?", pt: "O site é bilíngue?" },
+        a: {
+          en: "Yes, English and Portuguese, through better-intl, which is also ours.",
+          pt: "Sim, inglês e português, pelo better-intl, que também é nosso.",
+        },
+      },
+      contact: {
+        q: { en: "How do I reach you?", pt: "Como falo com vocês?" },
+        a: {
+          en: "For now, through the OSS House organization on GitHub.",
+          pt: "Por enquanto, pela organização da OSS House no GitHub.",
+        },
+      },
+    },
     clone: { en: "Copy", pt: "Copiar" },
     copied: { en: "Copied", pt: "Copiado" },
-  },
-  c: {
-    title: { en: "From sketch to", pt: "Do rascunho ao" },
-    titleCircle: { en: "ship", pt: "deploy" },
-    subtitle: {
-      en: "OSS House: two people, thirteen projects, all in the open",
-      pt: "OSS House: duas pessoas, treze projetos, código à vista",
+    foot: {
+      people: { en: "People", pt: "Pessoas" },
+      house: { en: "House", pt: "Casa" },
+      organization: { en: "Organization", pt: "Organização" },
     },
-    affiliation: {
-      en: "OSS House · December 2026",
-      pt: "OSS House · Dezembro de 2026",
-    },
-    numbers: { en: "The numbers", pt: "Os números" },
-    chartTitle: { en: "Commits per project", pt: "Commits por projeto" },
-    chartLegendPair: { en: "made by both", pt: "feito a dois" },
-    chartLegendOther: { en: "house and solo", pt: "da casa e solo" },
-    chartNote: {
-      en: "Commits on the main branch, in the order the repos were created.",
-      pt: "Commits no branch principal, na ordem em que os repos nasceram.",
-    },
-    chartCallout: { en: "171 commits, in 6 days", pt: "171 commits em 6 dias" },
-    cases: { en: "The projects, up close", pt: "Os projetos, de perto" },
-    closeTitle: { en: "Shall we draw yours?", pt: "Bora desenhar o seu?" },
   },
 };
