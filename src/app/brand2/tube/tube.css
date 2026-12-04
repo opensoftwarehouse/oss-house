@@ -1,0 +1,499 @@
+/* Version 3, the tube. Ink-blue black under a bronze wire gauze; every value
+   is present as an unlit ghost and one is struck forward in cathode orange.
+   No boxes, rules or dividers: grouping is depth and brightness. */
+.tb[data-scheme] {
+  --tb-ground: oklch(0.14 0.02 255);
+  --tb-bone: oklch(0.93 0.015 85);
+  --tb-muted: oklch(0.72 0.02 80);
+  --tb-bronze: oklch(0.66 0.07 65);
+  --tb-glow: oklch(0.74 0.19 48);
+  --tb-core: oklch(0.94 0.09 78);
+  --tb-wire: color-mix(in oklab, var(--tb-bronze) 30%, transparent);
+  --background: var(--tb-ground);
+  --foreground: var(--tb-bone);
+  --muted-foreground: var(--tb-muted);
+  --ring: var(--tb-glow);
+  --lit-shadow:
+    0 0 2px var(--tb-glow), 0 0 10px var(--tb-glow),
+    0 0 28px color-mix(in oklab, var(--tb-glow) 70%, transparent),
+    0 0 64px color-mix(in oklab, oklch(0.6 0.22 35) 55%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--tb-ground);
+  color: var(--tb-bone);
+
+  & ::selection {
+    background: var(--tb-glow);
+    color: var(--tb-ground);
+  }
+  & :focus-visible {
+    outline: 2px solid var(--tb-glow);
+    outline-offset: 3px;
+  }
+}
+
+/* The anode gauze: a fine crossed wire mesh over the whole plane. */
+.tb-gauze {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cg stroke='%23b48c58' stroke-width='.55' stroke-opacity='.5'%3E%3Cpath d='M0 6L6 0M-1 1L1-1M5 7L7 5'/%3E%3Cpath d='M0 0L6 6M-1 5L1 7M5-1L7 1'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.16;
+  mask-image: radial-gradient(120% 90% at 50% 30%, black 40%, transparent 100%);
+}
+
+.tb-skip {
+  position: absolute;
+  left: -9999px;
+  &:focus {
+    position: fixed;
+    z-index: 60;
+    left: 12px;
+    top: 12px;
+    padding: 12px 16px;
+    background: var(--tb-glow);
+    color: var(--tb-ground);
+  }
+}
+
+.tb-display {
+  font-family: var(--font-tube);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.tb-lead {
+  max-width: 50ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--tb-muted);
+  text-wrap: pretty;
+}
+
+.tb-head {
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+.tb-logo .logo {
+  --h: 1.625rem;
+  --logo-accent: var(--tb-glow);
+}
+.tb-nav {
+  justify-self: center;
+  & ol {
+    display: flex;
+    gap: 22px;
+  }
+  & a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-tube);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--tb-muted);
+    &:hover {
+      color: color-mix(in oklab, var(--tb-glow) 55%, transparent);
+    }
+  }
+  & .num {
+    font-size: 0.75rem;
+    -webkit-text-stroke: 0;
+    color: var(--tb-muted);
+  }
+  & a[aria-current] {
+    color: var(--tb-core);
+    text-shadow: var(--lit-shadow);
+  }
+}
+@media (max-width: 639px) {
+  .tb-nav ol {
+    gap: 10px;
+  }
+  .tb-nav a {
+    font-size: 0;
+    gap: 0;
+  }
+  .tb-nav .num {
+    font-size: 0.875rem;
+  }
+  .tb-nav a[aria-current] .num {
+    color: var(--tb-core);
+    text-shadow: var(--lit-shadow);
+  }
+}
+
+/* Hero: the stack fills the glass. */
+.tb-hero {
+  position: relative;
+  min-height: calc(100dvh - 64px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 clamp(16px, 3vw, 40px) clamp(28px, 4vw, 48px);
+}
+.tb-stack-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 46vh;
+}
+.tb-stack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.tb-ghost {
+  grid-area: 1 / 1;
+  font-family: var(--font-tube);
+  font-weight: 400;
+  font-size: clamp(3rem, 14vw, 13rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px
+    color-mix(in oklab, var(--tb-bronze) 34%, transparent);
+  /* each glyph sits at its own depth in the glass */
+  translate: calc(var(--d) * 0.9%) calc(var(--d) * -1.2%);
+  scale: calc(1 - var(--d) * var(--d) * 0.012);
+  opacity: calc(0.9 - var(--d) * var(--d) * 0.12);
+}
+.tb-ghost[data-lit] {
+  z-index: 2;
+  opacity: 1;
+  color: var(--tb-core);
+  -webkit-text-stroke: 0;
+  text-shadow: var(--lit-shadow);
+}
+.tb-ghost[data-after] {
+  z-index: 1;
+  opacity: 1;
+  color: color-mix(in oklab, var(--tb-glow) 50%, transparent);
+  -webkit-text-stroke: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tb-ghost[data-after] {
+    animation: tb-decay 700ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+@keyframes tb-decay {
+  from {
+    color: var(--tb-glow);
+    text-shadow: 0 0 18px var(--tb-glow);
+  }
+  to {
+    color: transparent;
+    text-shadow: none;
+  }
+}
+.tb-pause {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--tb-muted);
+  transition: color 150ms ease;
+  &:hover {
+    color: var(--tb-core);
+  }
+}
+
+.tb-hero-foot {
+  position: relative;
+  z-index: 31;
+  display: grid;
+  gap: 40px;
+  @media (min-width: 1024px) {
+    grid-template-columns: 6fr 6fr;
+    align-items: end;
+  }
+}
+.tb-hero-copy h1 {
+  font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+  max-width: 16ch;
+}
+.tb-hero-copy .tb-lead {
+  margin-top: 18px;
+}
+.tb-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* The one control that fills: a lit slab with the same cathode halo. */
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 6px;
+  background: var(--tb-glow);
+  color: oklch(0.16 0.03 50);
+  font-family: var(--font-tube);
+  font-size: 1.25rem;
+  font-weight: 600;
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--tb-glow) 45%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
+  transition:
+    scale 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 150ms ease;
+  &:active {
+    scale: 0.96;
+  }
+  @media (hover: hover) {
+    &:hover {
+      box-shadow:
+        0 0 40px color-mix(in oklab, var(--tb-glow) 65%, transparent),
+        inset 0 1px 0 color-mix(in oklab, white 35%, transparent);
+    }
+  }
+  &.is-ghost {
+    background: transparent;
+    color: var(--tb-bone);
+    box-shadow: inset 0 0 0 1px
+      color-mix(in oklab, var(--tb-bronze) 45%, transparent);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--tb-core);
+        box-shadow: inset 0 0 0 1px var(--tb-glow);
+      }
+    }
+  }
+}
+
+/* Nixie counters: ten ghost numerals per cell, one burning. */
+.tb-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 40px);
+  @media (min-width: 1024px) {
+    justify-content: flex-end;
+  }
+}
+.tb-nixie {
+  display: grid;
+  gap: 6px;
+}
+.tb-tubes {
+  display: flex;
+  gap: 4px;
+}
+.tb-tube {
+  position: relative;
+  display: grid;
+  width: 0.62em;
+  font-family: var(--font-tube);
+  font-size: clamp(3.5rem, 6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  & span {
+    grid-area: 1 / 1;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 0.8px
+      color-mix(in oklab, var(--tb-bronze) 26%, transparent);
+  }
+  & span[data-lit] {
+    color: var(--tb-core);
+    -webkit-text-stroke: 0;
+    text-shadow: var(--lit-shadow);
+  }
+}
+.tb-nixie-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+}
+
+/* Panel */
+.tb-section {
+  position: relative;
+  z-index: 31;
+  padding: clamp(96px, 12vw, 160px) clamp(16px, 3vw, 40px) 0;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.tb-section-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 56px;
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+.tb-h2 {
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+.tb-panel {
+  display: grid;
+  gap: 48px;
+  @media (min-width: 1024px) {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+}
+.tb-names {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.tb-group-name {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+  margin-bottom: 6px;
+}
+.tb-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.tb-name {
+  font-family: var(--font-tube);
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  /* unlit, but a control: solid dim filament that keeps 3:1 */
+  color: color-mix(in oklab, var(--tb-bronze) 76%, var(--tb-ground));
+  cursor: pointer;
+  &[aria-pressed="true"] {
+    color: var(--tb-core);
+    -webkit-text-stroke: 0;
+    text-shadow: var(--lit-shadow);
+  }
+}
+.tb-group[data-group="solo"] .tb-name:not([aria-pressed="true"]) {
+  color: color-mix(in oklab, var(--tb-bronze) 68%, var(--tb-ground));
+}
+
+.tb-readout {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 40px;
+  }
+}
+.tb-read-name {
+  font-family: var(--font-tube);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--tb-core);
+  text-shadow: var(--lit-shadow);
+  overflow-wrap: anywhere;
+}
+.tb-read-what {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tb-read-flow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  color: var(--tb-bone);
+  & span {
+    color: var(--tb-glow);
+    padding-inline: 4px;
+  }
+  & span::before {
+    content: "— ";
+  }
+  & span::after {
+    content: " →";
+  }
+}
+.tb-read-nums {
+  display: flex;
+  gap: 40px;
+  margin-block: 8px;
+  & .tb-tube {
+    font-size: clamp(3rem, 5vw, 4rem);
+  }
+}
+.tb-read-meta {
+  font-size: 0.9375rem;
+  color: var(--tb-muted);
+}
+.tb-read-links {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--tb-bone);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(
+      in oklab,
+      var(--tb-bronze) 50%,
+      transparent
+    );
+    &:hover {
+      color: var(--tb-core);
+      text-decoration-color: var(--tb-glow);
+    }
+  }
+}
+
+/* Close: one line burning, the rest of the plane dark. */
+.tb-close {
+  position: relative;
+  z-index: 31;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: clamp(120px, 16vw, 220px) clamp(16px, 3vw, 40px);
+  text-align: center;
+  & .tb-lead {
+    text-align: center;
+  }
+}
+.tb-close-title {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  color: var(--tb-core);
+  text-shadow: var(--lit-shadow);
+}
+
+.tb-foot {
+  position: relative;
+  z-index: 31;
+  padding: 24px clamp(16px, 3vw, 40px) 40px;
+  font-size: 0.8125rem;
+  color: var(--tb-muted);
+}

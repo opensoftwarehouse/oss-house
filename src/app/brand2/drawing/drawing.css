@@ -1,0 +1,694 @@
+/* Version 1, the drawing set. Cool drafting paper with a 6px graph grid
+   (major line every 5), graphite ink, a yellow highlighter and an orange-red
+   redline pen. The seeds are re-declared here so the inherited surfaces,
+   hairlines and buttons re-derive on the paper. */
+.dw[data-scheme] {
+  --background: oklch(0.975 0.004 220);
+  --foreground: oklch(0.24 0.012 250);
+  --muted-foreground: oklch(0.47 0.012 250);
+  --ring: oklch(0.55 0.1 250);
+  --grid: oklch(0.86 0.025 225);
+  --redline: oklch(0.58 0.2 32);
+  --line: color-mix(in oklab, var(--foreground) 78%, transparent);
+  --cell: 6px;
+
+  min-height: 100dvh;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(
+      color-mix(in oklab, var(--grid) 40%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--grid) 40%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    calc(var(--cell) * 5) calc(var(--cell) * 5),
+    calc(var(--cell) * 5) calc(var(--cell) * 5),
+    var(--cell) var(--cell),
+    var(--cell) var(--cell);
+  color: var(--foreground);
+
+  & ::selection {
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+  & :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.dw-skip {
+  position: absolute;
+  left: -9999px;
+  &:focus {
+    position: fixed;
+    z-index: 60;
+    left: 12px;
+    top: 12px;
+    padding: 12px 16px;
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+}
+
+.dw-display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.dw-redline {
+  font-family: var(--font-hand), cursive;
+  color: var(--redline);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dw-lead {
+  max-width: 56ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+/* Header: a strip of tracing paper over the sheet. */
+.dw-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding-inline: clamp(16px, 3vw, 32px);
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+.dw-logo .logo {
+  --h: 1.5rem;
+}
+.dw-nav {
+  justify-self: center;
+  & ol {
+    display: flex;
+    gap: 4px;
+  }
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 10px;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    transition: color 150ms ease;
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+  & .num {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.6875rem;
+  }
+  & a[aria-current] {
+    color: var(--foreground);
+    font-weight: 600;
+    & .num {
+      background: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+    }
+  }
+}
+@media (max-width: 639px) {
+  .dw-nav a {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 4px;
+  }
+  .dw-nav .num {
+    font-size: 0.6875rem;
+  }
+}
+
+/* A sheet: an inked border inset from the band, zone markers on its edge. */
+.dw-sheet {
+  position: relative;
+  border: 1.5px solid var(--line);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+}
+.dw-zones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+}
+.dw-zones-x {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  & span {
+    padding: 3px 0 0 6px;
+    border-left: 1px solid var(--border);
+    height: 14px;
+  }
+  & span:first-child {
+    border-left: 0;
+  }
+}
+.dw-zones-y {
+  position: absolute;
+  inset-block: 16px 0;
+  left: 0;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  & span {
+    padding: 6px 0 0 4px;
+    border-top: 1px solid var(--border);
+    width: 14px;
+  }
+  & span:first-child {
+    border-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .dw-zones-x span:nth-child(n + 5) {
+    display: none;
+  }
+  .dw-zones-x {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Cover */
+.dw-cover {
+  margin: clamp(12px, 2vw, 24px);
+  min-height: calc(100dvh - 56px - clamp(24px, 4vw, 48px));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 64px) clamp(20px, 3vw, 32px);
+}
+.dw-cover-grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  @media (min-width: 1024px) {
+    grid-template-columns: 7fr 5fr;
+    gap: 56px;
+  }
+}
+.dw-cover-text h1 {
+  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+}
+.dw-cover-text .dw-lead {
+  margin-top: 28px;
+}
+.dw-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The highlighter swipe: a slightly uneven yellow band that sweeps across
+   the words once, multiplied into the ink like a real marker. */
+.dw-hl {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--brand) 70%, transparent) 0 1%,
+    var(--brand) 3% 96%,
+    color-mix(in oklab, var(--brand) 60%, transparent) 99%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.72em;
+  background-position: 0 72%;
+  mix-blend-mode: multiply;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dw-hl {
+    animation: dw-swipe 900ms cubic-bezier(0.65, 0, 0.35, 1) 400ms both;
+  }
+}
+@keyframes dw-swipe {
+  from {
+    background-size: 0% 0.72em;
+  }
+}
+
+/* The mark with its construction lines. */
+.dw-mark {
+  position: relative;
+  margin: 0;
+  padding: 48px 8% 56px;
+}
+.dw-mark-frame {
+  position: relative;
+}
+.dw-mark .logo {
+  color: var(--foreground);
+  --logo-accent: var(--redline);
+}
+.dw-construct {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.dw-c-guide line {
+  stroke: oklch(0.55 0.1 240);
+  stroke-width: 0.9;
+  stroke-dasharray: 6 5;
+  opacity: 0.6;
+}
+.dw-c-dim {
+  stroke: oklch(0.5 0.12 240);
+  stroke-width: 1.2;
+  & circle {
+    fill: oklch(0.5 0.12 240);
+    stroke: none;
+  }
+  & text {
+    fill: oklch(0.45 0.12 240);
+    stroke: none;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+}
+.dw-mark-note {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 1.25rem;
+  rotate: -3deg;
+}
+.dw-arrow {
+  width: 64px;
+  height: 32px;
+  order: -1;
+  fill: none;
+  stroke: var(--redline);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: 0 -18px;
+}
+
+/* Title block: the hairline table every drawing carries bottom-right. */
+.dw-block {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1.5px solid var(--line);
+  background: var(--background);
+  & > div {
+    padding: 8px 10px 10px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  & .span-2 {
+    grid-column: span 2;
+  }
+  & .span-4 {
+    grid-column: span 4;
+  }
+  & dt {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  & dd {
+    margin-top: 2px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 639px) {
+  .dw-block {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    & .span-4 {
+      grid-column: span 2;
+    }
+  }
+}
+.dw-block dd.dw-block-big {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dw-cover-block {
+  margin-top: 40px;
+  justify-self: end;
+  width: min(100%, 560px);
+}
+
+/* Sheet index */
+.dw-index {
+  padding: clamp(64px, 9vw, 112px) clamp(16px, 4vw, 48px);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.dw-index-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 48px;
+  @media (min-width: 1024px) {
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+    gap: 56px;
+  }
+}
+.dw-h2 {
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+}
+.dw-sheets {
+  display: grid;
+  gap: 40px;
+  @media (min-width: 1024px) {
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: start;
+  }
+}
+.dw-list {
+  border-top: 1.5px solid var(--line);
+}
+.dw-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem auto 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  &:hover {
+    background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  }
+}
+.dw-row-no {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dw-row-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dw-row-dots {
+  border-bottom: 1px dotted
+    color-mix(in oklab, var(--foreground) 32%, transparent);
+  translate: 0 -4px;
+}
+.dw-row-meta {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.dw-row[aria-pressed="true"] .dw-row-name {
+  color: var(--foreground);
+}
+.dw-circle {
+  position: absolute;
+  inset: -6px -10px -8px -14px;
+  width: calc(100% + 24px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+  & path {
+    fill: none;
+    stroke: var(--redline);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dw-circle path {
+    animation: dw-draw 520ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+@keyframes dw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.dw-inline {
+  padding-block: 16px 24px;
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+.dw-aside {
+  display: none;
+  @media (min-width: 1024px) {
+    display: block;
+    position: sticky;
+    top: 80px;
+  }
+}
+
+/* One project sheet */
+.dw-page {
+  padding: 32px clamp(20px, 3vw, 36px) clamp(20px, 3vw, 28px);
+  display: grid;
+  gap: 20px;
+  background: var(--background);
+}
+.dw-page-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+}
+.dw-h3 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  margin-top: -4px;
+}
+.dw-what {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.dw-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  &:empty {
+    display: none;
+  }
+}
+.dw-stamp {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid oklch(0.5 0.12 240);
+  color: oklch(0.45 0.12 240);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -2deg;
+  &.is-red {
+    border-color: var(--redline);
+    color: var(--redline);
+    rotate: 1.5deg;
+  }
+}
+
+.dw-flow {
+  display: grid;
+  gap: 4px;
+  align-items: center;
+  margin-block: 8px;
+  @media (min-width: 640px) {
+    grid-template-columns: auto minmax(64px, 1fr) auto minmax(64px, 1fr) auto;
+    gap: 8px;
+  }
+}
+.dw-node {
+  justify-self: start;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.dw-edge {
+  position: relative;
+  display: grid;
+  min-height: 44px;
+  align-content: center;
+  & svg {
+    width: 100%;
+    height: 12px;
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+  }
+  & path {
+    stroke-linejoin: round;
+  }
+}
+.dw-edge-label {
+  font-family: var(--font-hand), cursive;
+  font-size: 1rem;
+  color: oklch(0.45 0.12 240);
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+@media (max-width: 639px) {
+  .dw-edge {
+    grid-template-columns: 14px auto;
+    align-items: center;
+    gap: 12px;
+    margin-left: 18px;
+    min-height: 40px;
+    & svg {
+      display: none;
+    }
+    &::before {
+      content: "";
+      grid-row: 1;
+      justify-self: center;
+      width: 1.4px;
+      height: 30px;
+      background: var(--foreground);
+      mask: none;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      bottom: 6px;
+      width: 8px;
+      height: 8px;
+      border-right: 1.4px solid var(--foreground);
+      border-bottom: 1.4px solid var(--foreground);
+      rotate: 45deg;
+    }
+  }
+  .dw-edge-label {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+.dw-dim {
+  display: grid;
+  gap: 2px;
+}
+.dw-dim-line {
+  position: relative;
+  width: max(var(--w), 28px);
+  height: 14px;
+  border-inline: 1.4px solid var(--foreground);
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1.4px solid var(--foreground);
+  }
+}
+.dw-dim-label {
+  font-size: 1.125rem;
+}
+
+.dw-links {
+  display: flex;
+  gap: 20px;
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--border);
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+.dw-muted {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* Close: a blank sheet waiting for the next project. */
+.dw-close {
+  margin: 0 clamp(12px, 2vw, 24px);
+  padding: clamp(56px, 8vw, 112px) clamp(28px, 5vw, 64px) clamp(20px, 3vw, 32px);
+  display: grid;
+  gap: 64px;
+}
+.dw-close-body .dw-lead {
+  margin-top: 20px;
+}
+.dw-approved {
+  font-size: 1.5rem;
+  rotate: -4deg;
+  margin-left: 8px;
+}
+.dw-close-block {
+  justify-self: end;
+  width: min(100%, 480px);
+}
+.dw-blank {
+  height: 1.5rem;
+  border-bottom: 1px dashed
+    color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+.dw-foot {
+  padding: 32px clamp(16px, 4vw, 48px) 40px;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}

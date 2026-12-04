@@ -233,3 +233,13 @@ One bar per logo track on a 1px rule: bars at 22% ink, 72% once done, Signal Yel
 - **Don't** set paragraphs in mono or buttons in sans.
 - **Don't** put a mono label above a section title as a kicker; section headers are the title and its lead.
 - **Don't** use yellow strokes inside the logo on a light ground; use Logo Amber.
+
+## Decisions log
+
+- **2026-12-04: `/brand2` explores three replacement directions.** The owner asked for new ideas that mix six references (chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, Apple's MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand) and show real projects. Built as three routes so they can be compared live: `drawing` (drafting paper, title blocks, yellow highlighter, Kalam redlines), `label` (signal-yellow record label, Bricolage Grotesque, generated sleeves), `tube` (blue-black cathode tube, ghost names, one struck in orange, Big Shoulders). Each page re-declares the seeds in its own `[data-scheme]` scope; nothing in the Signal system above changed. Why: the owner wants to see distinct worlds before choosing, and the real project list (13 repos, GitHub numbers from 2026-12-04) replaces the "sample" landing.
+
+## Open questions
+
+- Which `/brand2` version becomes the site. The chosen one rewrites this file; the other two are deleted.
+- Contact channel: no email or form is decided, so every `/brand2` CTA points to the GitHub organization.
+- Light and dark: each `/brand2` version is fixed to its own scene; theme support is decided after the pick.
