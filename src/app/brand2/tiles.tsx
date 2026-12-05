@@ -2,6 +2,8 @@ import { Check } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { t } from "@/i18n/generated";
+import { Timeline } from "./timeline";
+import "./tiles.css";
 
 // 0.security's numbered tiles: a small product window on a dithered field,
 // then the number, the title and one line. Every window shows only facts from
@@ -30,14 +32,14 @@ export function Tiles() {
         return (
           <li key={tile.key} className="tl">
             <div className="tl-top" aria-hidden>
-              <div className="tl-win">
+              <Timeline className="tl-win">
                 <div className="tl-win-bar">
                   <Logo compact animate={false} className="tl-win-logo" />
                   <span>oss house</span>
                   <span className="tl-win-ctx">{tile.ctx}</span>
                 </div>
                 <div className="tl-win-body">{tile.win}</div>
-              </div>
+              </Timeline>
             </div>
             <div className="tl-text">
               <span className="tl-num">{String(i + 1).padStart(2, "0")}</span>
@@ -53,10 +55,10 @@ export function Tiles() {
 
 function Libs() {
   const rows = [
-    ["export default {", null],
-    ['  title: { en: "Hello", pt: "Olá" },', "typed"],
-    ["}", null],
-    ['t.homepage.title  // "Olá"', null],
+    ["export default {", null, 500],
+    ['  title: { en: "Hello", pt: "Olá" },', "typed", 1200],
+    ["}", null, 1900],
+    ['t.homepage.title  // "Olá"', null, 2900],
   ] as const;
   return (
     <>
@@ -64,11 +66,24 @@ function Libs() {
         <span>app/homepage/t.ts</span>
         <span>en · pt</span>
       </div>
-      {rows.map(([code, tag], i) => (
-        <div key={code} className="tl-code" data-hot={tag ? "" : undefined}>
+      {rows.map(([code, tag, at], i) => (
+        <div
+          key={code}
+          className="tl-code"
+          data-hot={tag ? "" : undefined}
+          data-at={at}
+        >
           <span className="tl-ln">{i + 1}</span>
           <code>{code}</code>
-          {tag && <span className="tl-tag is-good">{tag}</span>}
+          {tag && (
+            <span
+              className="tl-tag is-good"
+              data-at={at + 700}
+              data-state="pop"
+            >
+              {tag}
+            </span>
+          )}
         </div>
       ))}
     </>
@@ -88,8 +103,13 @@ function Desktop() {
         <span>agents</span>
         <span>6 CLIs</span>
       </div>
-      {agents.map(([name, cmd]) => (
-        <div key={name} className="tl-kv">
+      {agents.map(([name, cmd], i) => (
+        <div
+          key={name}
+          className="tl-kv"
+          data-at={600 + i * 800}
+          data-state="dim"
+        >
           <span className="tl-dot" />
           <b>{name}</b>
           <code>{cmd}</code>
@@ -109,9 +129,14 @@ function Realtime() {
         <span>no server</span>
       </div>
       {steps.map((step, i) => (
-        <div key={step} className="tl-step" data-done={i < 2 || undefined}>
-          <span className="tl-step-mark">
-            {i < 2 ? <Check className="size-3" strokeWidth={3} /> : i + 1}
+        <div key={step} className="tl-step" data-at={500 + i * 1200}>
+          <span
+            className="tl-step-mark"
+            data-at={1100 + i * 1200}
+            data-state="mark"
+          >
+            <span className="tl-mark-n">{i + 1}</span>
+            <Check className="tl-mark-ok size-3" strokeWidth={3} />
           </span>
           {step}
         </div>
@@ -133,8 +158,8 @@ function Terminal() {
         <span>lobby</span>
         <span>--bots 2</span>
       </div>
-      {players.map(([frame, name, mode]) => (
-        <div key={name} className="tl-player">
+      {players.map(([frame, name, mode], i) => (
+        <div key={name} className="tl-player" data-at={700 + i * 1000}>
           <span
             className="tl-sprite"
             style={{ "--frame": frame } as CSSProperties}
@@ -155,18 +180,23 @@ function Browser() {
         <span>nothing uploaded</span>
       </div>
       <div className="tl-files">
-        {["CSV", "JSON", "YAML", "XML", "Markdown"].map((f) => (
-          <span key={f} className="tl-chip">
+        {["CSV", "JSON", "YAML", "XML", "Markdown"].map((f, i) => (
+          <span
+            key={f}
+            className="tl-chip"
+            data-at={500 + i * 500}
+            data-state="dim"
+          >
             {f}
           </span>
         ))}
       </div>
-      <div className="tl-kv">
+      <div className="tl-kv" data-at={3300}>
         <span className="tl-dot" />
         <b>SQLite</b>
         <code>tables → export</code>
       </div>
-      <div className="tl-kv">
+      <div className="tl-kv" data-at={4100}>
         <span className="tl-dot" />
         <b>XLSX</b>
         <code>split sheets</code>
@@ -182,19 +212,25 @@ function Data() {
         <span>irrigation</span>
         <span>Open-Meteo</span>
       </div>
-      <div className="tl-code" data-hot="">
+      <div className="tl-code" data-hot="" data-at={500}>
         <span className="tl-ln">=</span>
-        <code>(et0 * kc - rain) * area</code>
+        <code data-at={900} data-state="type">
+          (et0 * kc - rain) * area
+        </code>
       </div>
-      <div className="tl-kv">
+      <div className="tl-kv" data-at={2400}>
         <span className="tl-dot" />
         <b>corn</b>
-        <code>kc 1.2</code>
+        <code data-at={2900} data-state="type">
+          kc 1.2
+        </code>
       </div>
-      <div className="tl-kv">
+      <div className="tl-kv" data-at={3600}>
         <span className="tl-dot" />
         <b>strawberry</b>
-        <code>kc 0.85</code>
+        <code data-at={4100} data-state="type">
+          kc 0.85
+        </code>
       </div>
     </>
   );

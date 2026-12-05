@@ -69,7 +69,7 @@
   overflow: hidden;
 }
 .mini-code {
-  border-radius: 10px;
+  border-radius: 8px;
   background: color-mix(in oklab, var(--mu-fg) 4%, var(--mu-bg));
   box-shadow: inset 0 0 0 1px var(--mu-line);
   overflow: hidden;
@@ -111,7 +111,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: inset 0 0 0 1px var(--mu-line);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -154,7 +154,7 @@
   display: grid;
   gap: 5px;
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--mu-bg);
   box-shadow:
     0 0 0 1px var(--mu-line),
@@ -243,4 +243,27 @@
   width: 1em;
   height: 1em;
   flex-shrink: 0;
+}
+
+/* Dithered capture: the canvas sits over the real image and fades out when
+   the card is hovered, focused or tapped. */
+.dither {
+  position: relative;
+  overflow: hidden;
+}
+.dither-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+  [data-ready] > & {
+    opacity: 1;
+  }
+  [data-developed] > & {
+    opacity: 0;
+  }
 }
