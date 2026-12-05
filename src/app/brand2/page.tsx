@@ -1,17 +1,33 @@
-import { ArrowUpRight, ChevronDown, Lock, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { LocaleToggle } from "@/components/locale-toggle";
 import { Logo } from "@/components/logo";
 import { setLocale, t } from "@/i18n/generated";
-import { ParticleMark } from "../brand/particle-mark";
+import { Avatars } from "./_shared/avatars";
 import { GitHubMark } from "./_shared/github-mark";
+import { Shot } from "./_shared/shot";
 import { CloneLine, Highlights } from "./carousel";
+import { CountUp } from "./count-up";
+import { Faq } from "./faq";
+import { Header, NavLinks } from "./header";
+import { PeopleChip, ShotChip } from "./hero-chips";
 import { House } from "./house";
+import { NavLogo } from "./nav-logo";
+import { ProjectIndex } from "./project-index";
 import { github, org, projects, totals } from "./projects";
+import { Reveal } from "./reveal";
+import { HeroMark } from "./scene/hero-mark";
+import { Materialise } from "./scene/materialise";
+import { Snake } from "./scene/snake";
+import { WordmarkFill } from "./scene/wordmark-fill";
 import { Tiles } from "./tiles";
+import { VideoShowcase } from "./video-showcase";
+import { videos } from "./videos";
 import "./_shared/shared.css";
 import "./brand2.css";
+import "./video-showcase.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   await setLocale();
@@ -52,6 +68,7 @@ const chips = [
   ["i18n", "better-intl"],
   ["a11y", "cd-ui"],
 ] as const;
+const how = ["talk", "build", "own"] as const;
 const faq = ["what", "code", "stack", "clients", "lang", "contact"] as const;
 
 export default async function Brand2() {
@@ -63,22 +80,41 @@ export default async function Brand2() {
     .map((id) => projects.find((p) => p.id === id))
     .filter((p) => p !== undefined);
   const people = ["di0rio", "luannzin"];
+  const open = projects.filter((p) => !p.private).length;
+  const chipShots = projects.flatMap((p) =>
+    p.shot ? [{ id: p.id, src: p.shot.src, w: p.shot.w, h: p.shot.h }] : [],
+  );
+  const demos = videos.flatMap((v) => {
+    const p = projects.find((x) => x.id === v.project);
+    return p
+      ? [{ ...v, id: p.id, name: p.name, what: L.projects[p.id].what }]
+      : [];
+  });
+  const facts = [
+    [open, P.facts.open, `/${totals.projects}`],
+    [totals.commits, P.facts.commits, ""],
+    [totals.serverless, P.facts.serverless, ""],
+  ] as const;
 
   return (
     <div className="ob" data-scheme="dark">
       <a href="#main" className="ob-skip">
         {L.skip}
       </a>
-      <header className="ob-head">
+      <Reveal />
+      <Header>
         <div className="ob-head-in">
           <a href="/brand2" className="ob-logo">
-            <Logo animate={false} label="oss house" />
+            <NavLogo label="oss house" />
           </a>
-          <nav className="ob-links" aria-label="oss house">
-            <a href="#build">{P.tiles.title.replace(".", "")}</a>
-            <a href="#projects">{C.projects}</a>
-            <a href="#faq">FAQ</a>
-          </nav>
+          <NavLinks
+            label="oss house"
+            links={[
+              { href: "#build", label: P.nav.build },
+              { href: "#projects", label: P.nav.projects },
+              { href: "#faq", label: P.nav.faq },
+            ]}
+          />
           <div className="ob-head-end">
             <LocaleToggle locale={locale} labels={t.components.language} />
             <a href={org} className="ob-btn is-small">
@@ -86,15 +122,25 @@ export default async function Brand2() {
             </a>
           </div>
         </div>
-      </header>
+      </Header>
 
       <main id="main">
         <section className="ob-hero" aria-labelledby="ob-title">
           <div className="ob-hero-copy">
             <h1 id="ob-title" className="ob-h1">
-              {P.h1}
-              <br />
-              <span>{P.h1b}</span>
+              <span className="ob-line" style={{ "--i": 0 } as CSSProperties}>
+                <span>
+                  {P.h1} <PeopleChip people={people} />
+                </span>
+              </span>
+              <span
+                className="ob-line is-muted"
+                style={{ "--i": 1 } as CSSProperties}
+              >
+                <span>
+                  {P.h1b} <ShotChip shots={chipShots} /> {P.h1c}
+                </span>
+              </span>
             </h1>
             <div className="ob-actions">
               <a href={org} className="ob-btn">
@@ -112,25 +158,22 @@ export default async function Brand2() {
             <p className="ob-lead">{C.lead}</p>
           </div>
           <div className="ob-mark">
-            <ParticleMark fill={0.6} />
+            <HeroMark className="w-full max-w-[640px]" />
           </div>
         </section>
 
-        <section className="ob-statement" aria-label={C.projects}>
+        <section className="ob-statement" aria-label={C.projects} data-reveal>
           <p>{P.statement}</p>
           <dl>
-            <div>
-              <dt>{C.commits}</dt>
-              <dd>{totals.commits}</dd>
-            </div>
-            <div>
-              <dt>{C.pill}</dt>
-              <dd>{totals.projects}</dd>
-            </div>
-            <div>
-              <dt>{C.serverlessCount}</dt>
-              <dd>{totals.serverless}</dd>
-            </div>
+            {facts.map(([n, label, of]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  <CountUp to={n} />
+                  {of && <small>{of}</small>}
+                </dd>
+              </div>
+            ))}
           </dl>
           <div className="ob-stack">
             <p>{C.madeWith}</p>
@@ -142,26 +185,41 @@ export default async function Brand2() {
           </div>
         </section>
 
-        <section className="ob-section" aria-labelledby="ob-window">
+        <section className="ob-section" aria-labelledby="ob-window" data-reveal>
           <div className="ob-section-head is-center">
             <h2 id="ob-window" className="ob-h2">
               {P.window.title}
             </h2>
             <p className="ob-lead">{P.window.lead}</p>
           </div>
-          <figure className="ob-window">
-            <Image
-              src="/brand2/shots/facet-chat.webp"
-              width={1180}
-              height={760}
-              alt="facet"
-              sizes="(min-width: 1240px) 1170px, 94vw"
-            />
-          </figure>
+          {demos.length > 0 ? (
+            <VideoShowcase items={demos} labels={P.window} />
+          ) : (
+            <figure className="vs">
+              <div className="vs-frame">
+                <Image
+                  src="/brand2/shots/facet-chat.webp"
+                  width={1180}
+                  height={760}
+                  alt="facet"
+                  sizes="(min-width: 1220px) 1180px, 94vw"
+                  unoptimized
+                />
+              </div>
+            </figure>
+          )}
         </section>
 
-        <section id="build" className="ob-section" aria-labelledby="ob-build">
-          <div className="ob-section-head is-center">
+        <section
+          id="build"
+          className="ob-section"
+          aria-labelledby="ob-build"
+          data-reveal
+        >
+          <div className="ob-section-head">
+            <span className="ob-idx" aria-hidden>
+              01
+            </span>
             <h2 id="ob-build" className="ob-h2">
               {P.tiles.title}
             </h2>
@@ -170,15 +228,27 @@ export default async function Brand2() {
           <Tiles />
         </section>
 
-        <section className="ob-section" aria-labelledby="ob-hl">
-          <h2 id="ob-hl" className="ob-h2">
-            {P.highlights}
-          </h2>
+        <section className="ob-section" aria-labelledby="ob-hl" data-reveal>
+          <div className="ob-section-head">
+            <span className="ob-idx" aria-hidden>
+              02
+            </span>
+            <h2 id="ob-hl" className="ob-h2">
+              {P.highlights}
+            </h2>
+          </div>
           <Highlights projects={hl} labels={L} />
         </section>
 
-        <section className="ob-section ob-house" aria-labelledby="ob-house">
+        <section
+          className="ob-section ob-house"
+          aria-labelledby="ob-house"
+          data-reveal
+        >
           <div className="ob-house-copy">
+            <span className="ob-idx" aria-hidden>
+              03
+            </span>
             <h2 id="ob-house" className="ob-h2">
               {P.house.title}
             </h2>
@@ -205,76 +275,97 @@ export default async function Brand2() {
           </div>
         </section>
 
-        <section id="projects" className="ob-section" aria-labelledby="ob-list">
+        <section
+          id="projects"
+          className="ob-section"
+          aria-labelledby="ob-list"
+          data-reveal
+        >
           <div className="ob-section-head is-center">
             <h2 id="ob-list" className="ob-h2">
               {P.list}
             </h2>
             <p className="ob-lead">{C.projectsLead}</p>
           </div>
-          <ul className="ob-list">
-            {projects.map((p) => (
-              <li key={p.id}>
-                <span className="ob-tag" data-group={p.group}>
-                  {C.groups[p.group]}
-                </span>
-                <span className="ob-name">
-                  <b>{p.name}</b>
-                  <span>{L.projects[p.id].what}</span>
-                </span>
-                <span className="ob-lang">{p.lang}</span>
-                <span className="ob-num">
-                  <Star className="size-3" strokeWidth={2} aria-hidden />
-                  <span className="sr-only">{C.stars}</span>
-                  {p.stars}
-                </span>
-                <span className="ob-num is-commits">
-                  {p.commits} {C.commits.toLowerCase()}
-                </span>
-                {p.private ? (
-                  <span className="ob-go is-off" title={C.private}>
-                    <Lock className="size-3.5" strokeWidth={2} />
-                    <span className="sr-only">{C.private}</span>
-                  </span>
-                ) : (
-                  <a
-                    href={github(p)}
-                    className="ob-go"
-                    aria-label={`${C.source} ${p.name}`}
-                  >
-                    <ArrowUpRight
-                      className="size-4"
-                      strokeWidth={2}
-                      aria-hidden
-                    />
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
+          <ProjectIndex
+            rows={projects.map((p) => ({
+              id: p.id,
+              group: p.group,
+              name: p.name,
+              what: L.projects[p.id].what,
+              meta: `${p.lang} · ${p.commits} ${C.commits.toLowerCase()}`,
+              stars: p.stars,
+              href: p.private ? null : github(p),
+              avatars: <Avatars users={p.authors} size={26} link={false} />,
+              preview: <Shot p={p} chrome={false} sizes="320px" />,
+            }))}
+            labels={{
+              filter: P.filter,
+              all: P.all,
+              groups: C.groups,
+              source: C.source,
+              private: C.private,
+              stars: C.stars,
+            }}
+          />
           <p className="ob-note">{C.snapshot}</p>
         </section>
 
-        <section id="faq" className="ob-section" aria-labelledby="ob-faq">
-          <h2 id="ob-faq" className="ob-h2 is-center">
-            {P.faq.title}
-          </h2>
-          <div className="ob-faq">
-            {faq.map((key) => (
-              <details key={key}>
-                <summary>
-                  {P.faq[key].q}
-                  <ChevronDown className="size-4" strokeWidth={2} aria-hidden />
-                </summary>
-                <p>{P.faq[key].a}</p>
-              </details>
-            ))}
+        <section className="ob-section" aria-labelledby="ob-how" data-reveal>
+          <div className="ob-section-head">
+            <span className="ob-idx" aria-hidden>
+              04
+            </span>
+            <h2 id="ob-how" className="ob-h2">
+              {P.how.title}
+            </h2>
           </div>
+          <ol className="ob-how">
+            {how.map((key, i) => (
+              <li key={key}>
+                <span className="ob-idx" aria-hidden>
+                  {i + 1}
+                </span>
+                <h3>{P.how.steps[key].title}</h3>
+                <p>{P.how.steps[key].body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section className="ob-close" aria-labelledby="ob-close">
+        <section
+          id="faq"
+          className="ob-section ob-faq"
+          aria-labelledby="ob-faq"
+          data-reveal
+        >
+          <div className="ob-faq-side">
+            <span className="ob-idx" aria-hidden>
+              05
+            </span>
+            <h2 id="ob-faq" className="ob-h2">
+              {P.faq.title}
+            </h2>
+            <p className="ob-lead">{P.faq.lead}</p>
+            <a href={org} className="ob-btn">
+              {C.contact}
+            </a>
+          </div>
+          <Faq
+            initial="contact"
+            items={faq.map((key) => ({
+              key,
+              q: P.faq[key].q,
+              a: P.faq[key].a,
+            }))}
+          />
+        </section>
+
+        <section className="ob-close" aria-labelledby="ob-close" data-reveal>
           <div className="ob-close-mark">
-            <ParticleMark fill={0.7} interactive={false} />
+            <Materialise>
+              <Snake className="w-48" />
+            </Materialise>
           </div>
           <h2 id="ob-close" className="ob-h2 is-center">
             {C.closeTitle}
@@ -320,11 +411,12 @@ export default async function Brand2() {
           <nav aria-label={P.foot.house}>
             <p>{P.foot.house}</p>
             <a href={org}>{P.foot.organization}</a>
-            <a href="/brand">Brand</a>
           </nav>
         </div>
-        <div className="ob-foot-mark" aria-hidden>
-          <Logo animate={false} className="fluid" />
+        <div className="ob-foot-mark">
+          <div className="-mb-[7.5%]">
+            <WordmarkFill />
+          </div>
         </div>
       </footer>
     </div>

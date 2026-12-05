@@ -238,9 +238,64 @@ export default {
   },
   page: {
     h1: { en: "Two people.", pt: "Duas pessoas." },
-    h1b: {
-      en: "Thirteen projects in the open.",
-      pt: "Treze projetos à vista.",
+    h1b: { en: "Thirteen projects", pt: "Treze projetos" },
+    h1c: { en: "in the open.", pt: "à vista." },
+    nav: {
+      build: { en: "What we build", pt: "O que construímos" },
+      projects: { en: "Projects", pt: "Projetos" },
+      faq: { en: "FAQ", pt: "FAQ" },
+    },
+    facts: {
+      open: {
+        en: "projects you can read before you hire us",
+        pt: "projetos que você pode ler antes de contratar",
+      },
+      commits: {
+        en: "commits on main across our projects",
+        pt: "commits no main dos nossos projetos",
+      },
+      serverless: {
+        en: "projects with no server in the middle",
+        pt: "projetos sem servidor no meio",
+      },
+    },
+    how: {
+      title: {
+        en: "How we work with companies.",
+        pt: "Como a gente trabalha com empresas.",
+      },
+      steps: {
+        talk: {
+          title: {
+            en: "Talk through the problem",
+            pt: "Conversar sobre o problema",
+          },
+          body: {
+            en: "You tell us what has to exist and who it is for. We tell you plainly if we are the right fit.",
+            pt: "Você conta o que precisa existir e pra quem. A gente diz com franqueza se faz sentido pra nós.",
+          },
+        },
+        build: {
+          title: {
+            en: "Build in small, shipped steps",
+            pt: "Construir em passos pequenos e entregues",
+          },
+          body: {
+            en: "Work lands in the repository in small pieces you can follow, run and review as it happens.",
+            pt: "O trabalho chega no repositório em pedaços pequenos que você acompanha, roda e revisa enquanto acontece.",
+          },
+        },
+        own: {
+          title: {
+            en: "Hand over code you own",
+            pt: "Entregar código que é seu",
+          },
+          body: {
+            en: "The code and its history are yours, with nothing to untangle from us later.",
+            pt: "O código e o histórico são seus, sem nada pra desamarrar da gente depois.",
+          },
+        },
+      },
     },
     statement: {
       en: "From typed i18n to remote desktop with no server, built and kept by the same two hands.",
@@ -252,9 +307,11 @@ export default {
         pt: "Do código ao app, todo dia.",
       },
       lead: {
-        en: "facet runs the official Claude Code, Codex, Gemini, Grok, Cursor and OpenCode CLIs in one desktop window. Built by both of us, open on GitHub.",
-        pt: "O facet roda os CLIs oficiais do Claude Code, Codex, Gemini, Grok, Cursor e OpenCode numa janela só. Feito a dois, aberto no GitHub.",
+        en: "Real captures of our products at work: web, desktop, terminal and realtime. Pick one and watch it run.",
+        pt: "Capturas reais dos nossos produtos em uso: web, desktop, terminal e tempo real. Escolha um e veja rodando.",
       },
+      play: { en: "Play demo", pt: "Reproduzir demo" },
+      pick: { en: "Product demos", pt: "Demos dos produtos" },
     },
     tiles: {
       title: { en: "What we build.", pt: "O que a gente constrói." },
@@ -315,9 +372,6 @@ export default {
       en: "Start with the highlights.",
       pt: "Comece pelos destaques.",
     },
-    prev: { en: "Previous project", pt: "Projeto anterior" },
-    next: { en: "Next project", pt: "Próximo projeto" },
-    goto: { en: "Go to", pt: "Ir para" },
     house: {
       title: { en: "One house, many fronts.", pt: "Uma casa, várias frentes." },
       lead: {
@@ -336,7 +390,13 @@ export default {
       },
     },
     list: { en: "Every project", pt: "Todos os projetos" },
+    all: { en: "All", pt: "Todos" },
+    filter: { en: "Filter projects", pt: "Filtrar projetos" },
     faq: {
+      lead: {
+        en: "Short answers. For anything else, talk to us.",
+        pt: "Respostas curtas. Pro resto, fala com a gente.",
+      },
       title: {
         en: "Questions about OSS House",
         pt: "Perguntas sobre a OSS House",
