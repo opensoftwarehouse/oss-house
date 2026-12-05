@@ -28,10 +28,11 @@ export type Project = {
   shot?: { src: string; w: number; h: number; host: string };
 };
 
-const site = (name: string, host: string) => ({
-  src: `/brand2/shots/${name}.webp`,
-  w: 1440,
-  h: 900,
+// 2x captures (png) unless `hi` is false (1x webp fallback)
+const site = (name: string, host: string, hi = true) => ({
+  src: `/brand2/shots/${name}.${hi ? "png" : "webp"}`,
+  w: hi ? 2880 : 1440,
+  h: hi ? 1800 : 900,
   host,
 });
 
@@ -130,7 +131,7 @@ export const projects: Project[] = [
   },
   {
     id: "oss-house",
-    shot: site("oss-house", "oss-house / brand"),
+    shot: site("oss-house", "oss-house / brand", false),
     name: "oss-house",
     repo: "opensoftwarehouse/oss-house",
     group: "house",
