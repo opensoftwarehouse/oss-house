@@ -1,0 +1,156 @@
+/* Product loops: one chrome-less frame (0.security), scenes swapped with a
+   focus-pull (cal.com), a selector whose thin bars follow the video clock. */
+.vs {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.vs-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0c0c0d;
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.12),
+    0 48px 120px -48px #000,
+    0 24px 48px -32px oklch(0 0 0 / 0.8);
+  @media (max-width: 639px) {
+    border-radius: 10px;
+  }
+  /* the fallback still keeps its own ratio */
+  & > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+.vs-stage {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 260ms var(--ease-out),
+    scale 260ms var(--ease-out),
+    filter 260ms var(--ease-out);
+  &[data-out] {
+    opacity: 0;
+    scale: 0.985;
+    filter: blur(2px);
+    transition-duration: 200ms;
+  }
+}
+.vs-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0c0c0d;
+}
+.vs-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--foreground);
+  cursor: pointer;
+  & > :first-child {
+    box-sizing: content-box;
+    padding: 20px;
+    border-radius: 50%;
+    background: oklch(0.145 0.003 285 / 0.72);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px var(--ob-edge-3);
+    transition: scale 160ms var(--ease-out);
+  }
+  &:active > :first-child {
+    scale: 0.97;
+  }
+}
+
+.vs-list {
+  display: flex;
+  gap: 8px;
+  margin: 16px -4px 0;
+  padding: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > li {
+    flex: 0 0 min(15rem, 72vw);
+    scroll-snap-align: start;
+    @media (min-width: 1024px) {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+}
+.vs-item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 16px 14px;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    scale 160ms var(--ease-out);
+  &:active {
+    scale: 0.97;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+  &[aria-current] {
+    color: var(--foreground);
+    background: oklch(1 0 0 / 0.04);
+  }
+  & b {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  & > span:not(.vs-bar) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+}
+/* the thin bar: a hairline track, the fill is scaled by the video's progress */
+.vs-bar {
+  position: absolute;
+  inset: 0 16px auto;
+  height: 2px;
+  border-radius: 1px;
+  background: oklch(1 0 0 / 0.1);
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--foreground);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  [aria-current] > &::after {
+    transform: scaleX(var(--p, 0));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-stage {
+    transition: none;
+  }
+}
