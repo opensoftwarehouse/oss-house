@@ -1,0 +1,5 @@
+/* The procedural house canvas: pointer hover is read from it, but vertical
+   touch scrolling must still pass through. */
+.hs-canvas {
+  touch-action: pan-y;
+}
