@@ -1,15 +1,43 @@
 "use client";
 
-import { Check, ChevronLeft, ChevronRight, Copy } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { t } from "@/i18n/generated";
 import { Shot } from "./_shared/shot";
+import "./highlights.css";
 import type { Project } from "./projects";
 
 type Labels = typeof t.app.brand2;
 
-// Apple's highlights row: large rounded cards that snap, a pill of dots that
-// follows the scroll, and arrows. No autoplay, so nothing moves on its own.
+const MAX = 5;
+const SWAP_OUT = 200;
+
+// cal.com's step accordion: one row open at a time, a ring traced along its
+// border says how long until the next. Duration follows the copy length.
+const duration = (text: string) =>
+  Math.min(7500, Math.max(6000, 4200 + text.length * 25));
+
+function useReducedMotion() {
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    const q = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setStill(q.matches);
+    sync();
+    q.addEventListener("change", sync);
+    return () => q.removeEventListener("change", sync);
+  }, []);
+  return still;
+}
+
+function Out({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href}>
+      {children}
+      <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden />
+    </a>
+  );
+}
+
 export function Highlights({
   projects,
   labels,
@@ -17,82 +45,130 @@ export function Highlights({
   projects: Project[];
   labels: Labels;
 }) {
-  const track = useRef<HTMLUListElement>(null);
+  const id = useId();
+  const rows = projects.slice(0, MAX);
+  const root = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
   const [at, setAt] = useState(0);
-  const B = labels.page;
+  const [shown, setShown] = useState(0);
+  const [out, setOut] = useState(false);
+  const [near, setNear] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [held, setHeld] = useState(false);
+  const C = labels.common;
 
   useEffect(() => {
-    const el = track.current;
+    const el = root.current;
     if (!el) return;
-    const cards = [...el.children] as HTMLElement[];
     const seen = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting)
-            setAt(cards.indexOf(entry.target as HTMLElement));
-        }
-      },
-      { root: el, threshold: 0.6 },
+      ([entry]) => setOnScreen(entry.isIntersecting),
+      { threshold: 0.35 },
     );
-    for (const card of cards) seen.observe(card);
-    return () => seen.disconnect();
+    seen.observe(el);
+    const vis = () => setHidden(document.hidden);
+    vis();
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      seen.disconnect();
+      document.removeEventListener("visibilitychange", vis);
+    };
   }, []);
 
-  const go = (i: number) => {
-    const el = track.current;
-    const card = el?.children[Math.max(0, Math.min(projects.length - 1, i))];
-    if (el && card instanceof HTMLElement) {
-      // scrollTo is outside CSS, so it has to honour reduced motion itself
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({
-        left: card.offsetLeft - el.offsetLeft,
-        behavior: still ? "auto" : "smooth",
-      });
+  // the frame fades out, swaps its content, then fades in
+  useEffect(() => {
+    if (at === shown) return;
+    if (still) {
+      setShown(at);
+      return;
     }
-  };
+    setOut(true);
+    const timer = window.setTimeout(() => {
+      setShown(at);
+      setOut(false);
+    }, SWAP_OUT);
+    return () => window.clearTimeout(timer);
+  }, [at, shown, still]);
+
+  if (rows.length === 0) return null;
+  const running = !still && onScreen && !hidden && !near && !held;
+  const current = rows[shown] ?? rows[0];
 
   return (
-    <div className="ob-hl">
-      <ul ref={track} className="ob-track">
-        {projects.map((p) => (
-          <li key={p.id} className="ob-slide">
-            <p className="ob-slide-text">
-              <strong>{p.name}.</strong> {labels.projects[p.id].what}
-            </p>
-            <div className="ob-slide-shot">
-              <Shot p={p} sizes="(min-width: 1024px) 760px, 80vw" />
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="ob-pager">
-        <button
-          type="button"
-          onClick={() => go(at - 1)}
-          disabled={at === 0}
-          aria-label={B.prev}
-        >
-          <ChevronLeft className="size-4" strokeWidth={2} aria-hidden />
-        </button>
-        <div className="ob-dots">
-          {projects.map((p, i) => (
-            <button
+    // biome-ignore lint/a11y/noStaticElementInteractions: hover and focus only pause the autoplay
+    <div
+      ref={root}
+      className="hl"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setNear(true)}
+      onPointerLeave={() => setNear(false)}
+      onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}
+      onBlur={() => setHeld(false)}
+    >
+      <ul className="hl-list">
+        {rows.map((p, i) => {
+          const open = i === at;
+          const what = labels.projects[p.id].what;
+          return (
+            <li
               key={p.id}
-              type="button"
-              aria-label={`${B.goto} ${p.name}`}
-              aria-current={i === at || undefined}
-              onClick={() => go(i)}
-            />
-          ))}
+              className="hl-row"
+              data-open={open || undefined}
+              data-running={(open && running) || undefined}
+            >
+              {open && !still && (
+                <svg className="hl-ring" aria-hidden>
+                  <rect
+                    pathLength={1}
+                    rx={11.25}
+                    style={{ animationDuration: `${duration(what)}ms` }}
+                    onAnimationEnd={() => setAt((at + 1) % rows.length)}
+                  />
+                </svg>
+              )}
+              <h3 className="hl-title">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`${id}-${p.id}`}
+                  onClick={() => setAt(i)}
+                >
+                  <span className="hl-num">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {p.name}
+                </button>
+              </h3>
+              <section
+                id={`${id}-${p.id}`}
+                className="hl-panel"
+                aria-label={p.name}
+                inert={!open}
+              >
+                <div className="hl-panel-in">
+                  <p className="hl-what">{what}</p>
+                  <p className="hl-links">
+                    {p.site && <Out href={p.site}>{C.site}</Out>}
+                    {p.private ? (
+                      <span>{C.private}</span>
+                    ) : (
+                      <Out href={`https://github.com/${p.repo}`}>
+                        {C.source}
+                      </Out>
+                    )}
+                  </p>
+                  <div className="hl-plate is-inline">
+                    <Shot p={p} sizes="(min-width: 640px) 560px, 90vw" />
+                  </div>
+                </div>
+              </section>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hl-plate is-side" aria-hidden>
+        <div className="hl-swap" data-out={out || undefined}>
+          <Shot p={current} sizes="(min-width: 1024px) 640px, 0px" />
         </div>
-        <button
-          type="button"
-          onClick={() => go(at + 1)}
-          disabled={at === projects.length - 1}
-          aria-label={B.next}
-        >
-          <ChevronRight className="size-4" strokeWidth={2} aria-hidden />
-        </button>
       </div>
     </div>
   );
