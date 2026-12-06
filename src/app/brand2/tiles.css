@@ -1,0 +1,111 @@
+/* Tile windows: the scene clock (timeline.tsx) toggles data-on on [data-at];
+   everything visual lives here. Doubled .tl-win keeps these above brand2.css. */
+.tl .tl-win {
+  /* fade the window into the field instead of cutting it off */
+  mask-image: linear-gradient(#000 75%, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    transition: transform 200ms var(--ease-out);
+    .tl:hover &,
+    .tl:focus-within & {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* step marks: number, then a check */
+.tl-step-mark {
+  & > * {
+    grid-area: 1 / 1;
+  }
+  & .tl-mark-ok {
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 200ms,
+      transform 400ms var(--ease-out);
+  }
+  &[data-on] {
+    background: oklch(0.62 0.16 150);
+    box-shadow: none;
+    color: oklch(0.15 0 0);
+    transition:
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out);
+    & .tl-mark-n {
+      opacity: 0;
+    }
+    & .tl-mark-ok {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.tl-win[data-live] .tl-step:has([data-on].tl-step-mark) {
+  color: var(--foreground);
+  transition: color 400ms var(--ease-out);
+}
+
+/* appearing items: 6px up + fade */
+.tl-win[data-live] [data-at]:not([data-state]) {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+  &[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* items that are already there and light up */
+.tl-win[data-live] [data-state="dim"] {
+  opacity: 0.32;
+  transition:
+    opacity 400ms var(--ease-out),
+    background-color 400ms var(--ease-out),
+    box-shadow 400ms var(--ease-out);
+  &[data-on] {
+    opacity: 1;
+  }
+}
+.tl-win[data-live] .tl-kv[data-state="dim"] .tl-dot {
+  background: oklch(0.45 0.008 285);
+  transition: background-color 400ms var(--ease-out);
+}
+.tl-win[data-live] .tl-kv[data-state="dim"][data-on] .tl-dot {
+  background: oklch(0.75 0.16 150);
+}
+.tl-win[data-live] .tl-chip[data-state="dim"][data-on] {
+  background: color-mix(in oklab, var(--ob-yellow) 14%, transparent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--ob-yellow) 55%, transparent);
+}
+
+/* the badge pops */
+.tl-win[data-live] [data-state="pop"] {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 400ms var(--ease-out);
+  &[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* values type in left to right */
+.tl-win[data-live] [data-state="type"] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms steps(14, end);
+  &[data-on] {
+    clip-path: inset(0);
+  }
+}
+
+/* end of loop: the body fades while the engine resets items unseen */
+.tl-win[data-out] .tl-win-body {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}

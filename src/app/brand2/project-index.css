@@ -1,0 +1,209 @@
+.pi-filter {
+  min-width: 0;
+  border: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  background: var(--ob-card);
+  box-shadow: inset 0 0 0 1px var(--ob-edge);
+  & button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding-inline: 12px;
+    border-radius: 7px;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      scale 160ms var(--ease-out);
+    &:active {
+      scale: var(--press);
+    }
+    & span {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      opacity: 0.7;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+    &[aria-pressed="true"] {
+      color: var(--foreground);
+      background: oklch(1 0 0 / 0.09);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.pi-list {
+  border-top: 1px solid var(--ob-edge);
+}
+.pi-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ob-edge);
+  color: oklch(0.8 0.004 285);
+  transition: color 180ms ease;
+  @media (min-width: 1024px) {
+    grid-template-columns: 3rem minmax(0, 1fr) auto auto 7.5rem;
+    gap: 24px;
+    min-height: 84px;
+    padding: 0;
+  }
+  &[data-active],
+  &:has(:focus-visible) {
+    color: var(--foreground);
+  }
+}
+.pi-idx {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: oklch(0.55 0.006 285);
+}
+.pi-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  & b {
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: inherit;
+    /* the whole row is the link */
+    & a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    & a:focus-visible {
+      outline: none;
+    }
+  }
+  & .pi-what {
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+}
+.pi-row:has(a:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.pi-meta {
+  grid-column: 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: oklch(0.62 0.006 285);
+  white-space: nowrap;
+  @media (min-width: 1024px) {
+    grid-column: auto;
+  }
+}
+.pi-who {
+  display: none;
+  @media (min-width: 640px) {
+    display: flex;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-content: flex-end;
+  }
+  @media (min-width: 1024px) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+.pi-go,
+.pi-off {
+  display: none;
+  @media (min-width: 1024px) {
+    display: inline-flex;
+    justify-self: end;
+  }
+}
+.pi-go {
+  width: 18px;
+  height: 18px;
+  color: oklch(0.55 0.006 285);
+  transition:
+    translate 220ms var(--ease-out),
+    color 180ms ease;
+}
+.pi-row[data-active] .pi-go,
+.pi-row:has(:focus-visible) .pi-go {
+  translate: 4px 0;
+  color: var(--foreground);
+}
+.pi-off {
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* the floating capture: mouse only */
+.pi-card {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pi-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    display: block;
+    width: 320px;
+    border-radius: 12px;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--ob-card);
+    box-shadow:
+      inset 0 0 0 1px var(--ob-edge-2),
+      0 30px 80px -30px #000;
+    opacity: 0;
+    scale: 0.96;
+    /* exit faster than enter */
+    transition:
+      opacity 120ms ease,
+      scale 120ms var(--ease-out);
+    &[data-on] {
+      opacity: 1;
+      scale: 1;
+      transition-duration: 180ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      scale: 1;
+      transition: opacity 180ms ease;
+    }
+  }
+  .pi-pv {
+    display: none;
+    &[data-on] {
+      display: block;
+    }
+    & .shot,
+    & .mini {
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+}

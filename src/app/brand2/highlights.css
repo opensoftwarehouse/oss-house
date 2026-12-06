@@ -1,0 +1,217 @@
+/* Highlights: cal.com's step accordion. Rows on the left, the product on the
+   right; the open row traces a ring along its border and hands over. */
+.hl {
+  display: grid;
+  gap: 8px;
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+.hl-list {
+  display: grid;
+  gap: 8px;
+}
+.hl-row {
+  position: relative;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  color: var(--muted-foreground);
+  transition:
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms ease,
+    color 200ms ease;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12);
+    }
+  }
+  &[data-open] {
+    background: oklch(1 0 0 / 0.04);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16);
+    color: var(--foreground);
+  }
+}
+.hl-title {
+  & button {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: inherit;
+    cursor: pointer;
+    transition: scale 160ms var(--ease-out);
+    &:active {
+      scale: var(--press-wide);
+    }
+  }
+}
+.hl-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: oklch(0.55 0.006 285);
+}
+.hl-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out);
+  .hl-row[data-open] > & {
+    grid-template-rows: 1fr;
+    transition-duration: 300ms;
+  }
+}
+.hl-panel-in {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 18px 18px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  .hl-row[data-open] & {
+    opacity: 1;
+    transition-duration: 250ms;
+    transition-delay: 80ms;
+  }
+}
+.hl-what {
+  max-width: 44ch;
+  padding-bottom: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.hl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-bottom: 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  & a,
+  & span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+  }
+  & a {
+    color: var(--foreground);
+    text-underline-offset: 4px;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  & span {
+    color: var(--muted-foreground);
+  }
+}
+
+/* The ring: pathLength 1, so the offset runs 1 to 0 whatever the size. */
+.hl-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  & rect {
+    x: 0.75px;
+    y: 0.75px;
+    width: calc(100% - 1.5px);
+    height: calc(100% - 1.5px);
+    fill: none;
+    stroke: oklch(0.88 0.18 94);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hl-trace 6500ms linear forwards paused;
+    .hl-row[data-running] & {
+      animation-play-state: running;
+    }
+  }
+}
+@keyframes hl-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The product: a plate with a dot-grid texture and the window on top. */
+.hl-plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ob-card);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.42;
+    background-image: radial-gradient(
+      oklch(1 0 0 / 0.22) 1px,
+      transparent 1.25px
+    );
+    background-size: 7px 7px;
+    mask-image: linear-gradient(135deg, black, transparent 85%);
+  }
+  & .shot,
+  & .mini {
+    --sh-radius: 12px;
+    position: relative;
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.12),
+      0 30px 60px -24px oklch(0 0 0 / 0.8);
+  }
+  &.is-inline {
+    padding: 16px 16px 0;
+    margin-bottom: 18px;
+    @media (min-width: 1024px) {
+      display: none;
+    }
+  }
+  &.is-side {
+    display: none;
+    @media (min-width: 1024px) {
+      display: block;
+      position: sticky;
+      top: 96px;
+      padding: 32px 32px 0;
+      min-height: 420px;
+    }
+  }
+}
+.hl-swap {
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    filter 260ms var(--ease-out);
+  &[data-out] {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(2px);
+    transition-duration: 200ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-row,
+  .hl-panel,
+  .hl-panel-in,
+  .hl-swap {
+    transition: none;
+  }
+}

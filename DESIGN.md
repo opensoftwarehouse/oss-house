@@ -233,3 +233,17 @@ One bar per logo track on a 1px rule: bars at 22% ink, 72% once done, Signal Yel
 - **Don't** set paragraphs in mono or buttons in sans.
 - **Don't** put a mono label above a section title as a kicker; section headers are the title and its lead.
 - **Don't** use yellow strokes inside the logo on a light ground; use Logo Amber.
+
+## Decisions log
+
+- **2026-12-04: `/brand2` explores three replacement directions.** The owner asked for new ideas that mix six references (chatwoot.com/pt-br, cal.com, kitesurf.dev, 0.security, Apple's MacBook Pro PROLED XDR page, microsoft.github.io/FreeHand) and show real projects. Built as three routes so they can be compared live: `drawing` (drafting paper, title blocks, yellow highlighter, Kalam redlines), `label` (signal-yellow record label, Bricolage Grotesque, generated sleeves), `tube` (blue-black cathode tube, ghost names, one struck in orange, Big Shoulders). Each page re-declares the seeds in its own `[data-scheme]` scope; nothing in the Signal system above changed. Why: the owner wants to see distinct worlds before choosing, and the real project list (13 repos, GitHub numbers from 2026-12-04) replaces the "sample" landing.
+
+- **2026-12-04: the first `/brand2` round was rejected and replaced.** The owner found all three versions ugly and said they ignored the references. The metaphors (drawing set, record label, cathode tube) came from an anti-convention roll that overrode the pinned references. Round two follows the references' own language: real product captures in browser windows, tight sans headlines, rounded cards with interfaces in them, numbers between dividers. It is a board at `/brand2` with A (showcase: cal.com, chatwoot, kitesurf), B (night: 0.security, Apple) and C (notebook: FreeHand, chatwoot). Why: references the owner pins outrank any generator that is meant to avoid the category look.
+
+- **2026-12-04: B wins, and `/brand2` becomes one page.** The owner picked B (night: 0.security, Apple) and asked for more on it, pointing at three 0.security patterns: numbered tiles with a small product window on a dithered field, a large app window, and an isometric dithered building beside a list of chips. A, C, the board and the version switcher are deleted. The page now runs: headline and particle mark, a statement with three numbers and the stack, facet's chat window, six tiles (better-intl, facet, deskline, partyline, Converter Hub, garden-log; every window shows facts from the project's README), the highlight carousel, a dotted house drawn on canvas beside eight capability chips, the project list, an FAQ, the close and a footer with link columns. The dotted disc behind the hero mark is gone (the owner disliked it), and the list keeps every row on its grid from 320px up. Why: the owner liked B's world but found it thin and broken in places.
+
+## Open questions
+
+- Whether `/brand2` replaces the home page. If it does, this file is rewritten for its night palette (near-black, one yellow and one orange accent), which today lives only in `brand2.css`.
+- Contact channel: no email or form is decided, so every `/brand2` CTA points to the GitHub organization.
+- Light and dark: `/brand2` is dark only; a light scene is decided if it becomes the home page.
