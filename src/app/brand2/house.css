@@ -2,4 +2,5 @@
    touch scrolling must still pass through. */
 .hs-canvas {
   touch-action: pan-y;
+  cursor: pointer;
 }
