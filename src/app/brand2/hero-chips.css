@@ -10,10 +10,21 @@
 .hc-people {
   /* the ring needs room: no clipping */
   padding-inline: 0.04em;
-  cursor: default;
+  cursor: pointer;
 }
 .hc-trigger {
   display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
   -webkit-tap-highlight-color: transparent;
 }
 .hc-shot {
@@ -46,81 +57,180 @@
     box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12);
   }
 }
-/* The names: a small card under the chip, outside the masked line. */
+/* The profile card: our glass, a hairline, a top bevel and a faint dot grid. */
 .hc-pop {
-  --hc-r: 12px;
-  display: grid;
-  gap: 2px;
-  min-width: 15.5rem;
-  padding: 6px;
-  border-radius: var(--hc-r);
-  background: var(--ob-card-2);
+  position: relative;
+  min-width: 17rem;
+  padding: 6px 6px 0;
+  border-radius: 16px;
+  background: oklch(0.145 0.003 285 / 0.78);
+  backdrop-filter: blur(16px) saturate(1.2);
   box-shadow:
     inset 0 0 0 1px var(--ob-edge-2),
-    0 24px 48px -20px oklch(0 0 0 / 0.8);
+    inset 0 1px 0 oklch(1 0 0 / 0.07),
+    0 28px 56px -22px oklch(0 0 0 / 0.85);
   transform-origin: var(--transform-origin);
+  outline: 0;
+  /* exit: quicker than the entrance */
   transition:
     opacity 120ms var(--ease-out),
-    scale 120ms var(--ease-out);
-  &[data-starting-style] {
-    opacity: 0;
-    scale: 0.97;
-  }
-  &[data-ending-style] {
-    opacity: 0;
-    scale: 0.97;
+    scale 120ms var(--ease-out),
+    filter 120ms var(--ease-out);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(oklch(1 0 0 / 0.07) 1px, transparent 1.2px) 0 0 / 10px
+      10px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    pointer-events: none;
   }
   &[data-open]:not([data-starting-style]) {
-    transition-duration: 160ms;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-expo);
+  }
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+    filter: blur(4px);
+  }
+}
+.hc-pop-arrow {
+  /* sits on the top edge, pointing at the chip */
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 0 0 0;
+    rotate: 45deg;
+    background: oklch(0.2 0.003 285);
+    box-shadow: inset 1px 1px 0 var(--ob-edge-3);
+  }
+}
+.hc-pop-list {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+/* one pill behind the rows, sliding like the nav's */
+.hc-pop-pill {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 11px;
+  background: oklch(1 0 0 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--ob-edge);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 220ms var(--ease-out),
+    height 220ms var(--ease-out),
+    opacity 150ms ease;
+  &[data-on] {
+    opacity: 1;
   }
 }
 .hc-pop-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
   color: var(--foreground);
+  outline: 0;
   transition:
-    background-color 150ms ease,
+    opacity 220ms var(--ease-expo),
+    translate 220ms var(--ease-expo),
     scale 160ms var(--ease-out);
-  &:active {
-    scale: 0.97;
+  transition-delay:
+    calc(var(--i) * 40ms + 30ms), calc(var(--i) * 40ms + 30ms), 0s;
+  .hc-pop[data-starting-style] &,
+  .hc-pop[data-ending-style] & {
+    opacity: 0;
+    translate: 0 5px;
+    transition-delay: 0s;
   }
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      background: oklch(1 0 0 / 0.07);
-    }
+  &:active {
+    scale: var(--press-wide);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
   }
   & img {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 1px var(--ob-edge-2);
+    box-shadow:
+      0 0 0 1px var(--ob-edge-3),
+      0 0 0 3px oklch(0.145 0.003 285);
   }
 }
-.hc-pop-handle {
+.hc-pop-id {
+  display: grid;
+  gap: 3px;
   min-width: 0;
+}
+.hc-pop-handle {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: 400 0.8125rem / 1.3 var(--font-mono);
-  letter-spacing: 0;
+  font: 500 0.9375rem / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.hc-pop-meta {
+  font: 400 0.6875rem / 1.2 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
 }
 .hc-pop-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font: 400 0.75rem / 1.3 var(--font-sans);
-  letter-spacing: 0;
-  color: var(--muted-foreground);
+  width: 16px;
+  height: 16px;
+  color: oklch(0.55 0.006 285);
+  transition:
+    translate 220ms var(--ease-out),
+    color 180ms ease;
+  .hc-pop-row:hover &,
+  .hc-pop-row:focus-visible & {
+    translate: 2px -2px;
+    color: var(--foreground);
+  }
+}
+.hc-pop-foot {
+  position: relative;
+  margin: 6px 4px 0;
+  padding: 9px 6px 10px;
+  border-top: 1px solid var(--ob-edge);
+  font: 400 0.625rem / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: oklch(0.55 0.006 285);
 }
 @media (prefers-reduced-motion: reduce) {
   .hc-pop,
-  .hc-pop-row {
-    transition: none;
+  .hc-pop-row,
+  .hc-pop-pill,
+  .hc-pop-go {
+    transition-property: opacity;
+    transition-delay: 0s;
+  }
+  .hc-pop[data-starting-style],
+  .hc-pop[data-ending-style] {
+    scale: 1;
+    filter: none;
+  }
+  .hc-pop[data-starting-style] .hc-pop-row,
+  .hc-pop[data-ending-style] .hc-pop-row,
+  .hc-pop-row:hover .hc-pop-go,
+  .hc-pop-row:focus-visible .hc-pop-go {
+    translate: none;
   }
   .hc-shot img {
     transition: none;

@@ -1,48 +1,111 @@
+/* One segmented control: a hairline track, a sliding active pill, and a
+   fainter pill that follows the pointer or keyboard focus. */
 .pi-filter {
+  position: relative;
   min-width: 0;
-  border: 0;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
   margin-bottom: 24px;
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--ob-card);
   box-shadow: inset 0 0 0 1px var(--ob-edge);
   & button {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     height: 32px;
     padding-inline: 12px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 0.875rem;
     color: var(--muted-foreground);
+    cursor: pointer;
     transition:
-      color 150ms ease,
-      background-color 150ms ease,
+      color 200ms ease,
       scale 160ms var(--ease-out);
     &:active {
       scale: var(--press);
     }
-    & span {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      opacity: 0.7;
+    &[aria-checked="true"] {
+      color: var(--foreground);
     }
     @media (hover: hover) and (pointer: fine) {
       &:hover {
         color: var(--foreground);
       }
     }
-    &[aria-pressed="true"] {
-      color: var(--foreground);
-      background: oklch(1 0 0 / 0.09);
-    }
     &:focus-visible {
       outline: 2px solid var(--ring);
-      outline-offset: 1px;
+      outline-offset: 2px;
     }
+  }
+}
+.pi-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 8px;
+  pointer-events: none;
+  &.is-hover {
+    background: oklch(1 0 0 / 0.05);
+    opacity: 0;
+  }
+  &.is-cur {
+    background: oklch(1 0 0 / 0.1);
+    box-shadow:
+      inset 0 0 0 1px var(--ob-edge-3),
+      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      0 4px 12px -6px oklch(0 0 0 / 0.6);
+  }
+  [data-hover] > &.is-hover {
+    opacity: 1;
+  }
+  [data-ready] > & {
+    transition:
+      translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms ease;
+  }
+}
+/* the count: a tiny tabular badge whose digits roll up when it becomes active */
+.pi-n {
+  display: inline-grid;
+  min-width: 1.6em;
+  padding: 2px 5px;
+  border-radius: 5px;
+  place-items: center;
+  overflow: hidden;
+  background: oklch(1 0 0 / 0.06);
+  font: 400 0.6875rem / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: oklch(0.62 0.006 285);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+  [aria-checked="true"] > & {
+    background: oklch(1 0 0 / 0.1);
+    color: var(--foreground);
+    @media (prefers-reduced-motion: no-preference) {
+      & > span {
+        animation: pi-roll 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+  }
+}
+@keyframes pi-roll {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi-pill,
+  [data-ready] > .pi-pill {
+    transition: opacity 150ms ease;
   }
 }
 
