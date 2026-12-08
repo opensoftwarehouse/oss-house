@@ -4,6 +4,49 @@
   max-width: 1180px;
   margin-inline: auto;
 }
+/* One viewport: on landscape desktops the section is exactly 100svh (700px at least). The head
+   and the selector keep their natural height; .vs-box takes what is left and
+   the frame is sized from it (container units) at the video's own ratio, so
+   the title, the frame and every tab are on screen together. The top padding
+   clears the sticky header, so scrolling to the section frames it. */
+.ob-section.vs-section {
+  scroll-margin-top: 0;
+  @media (min-width: 768px) and (orientation: landscape) {
+    display: flex;
+    flex-direction: column;
+    /* definite height: the frame reads it through container units */
+    height: max(100svh, 700px);
+    padding-top: calc(68px + clamp(12px, 2.4svh, 28px));
+    padding-bottom: clamp(12px, 2.4svh, 28px);
+    & > .ob-section-head {
+      gap: clamp(8px, 1.4svh, 16px);
+      margin-bottom: clamp(12px, 2.4svh, 28px);
+    }
+    & .ob-h2 {
+      font-size: clamp(1.75rem, 4.4svh, 3rem);
+    }
+    & > .vs {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+.vs-box {
+  @media (min-width: 768px) and (orientation: landscape) {
+    container-type: size;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 280px;
+    & > .vs-frame {
+      width: min(100cqw, calc(100cqh * var(--ar)));
+    }
+  }
+}
 .vs-frame {
   position: relative;
   overflow: hidden;
@@ -68,7 +111,7 @@
 .vs-list {
   display: flex;
   gap: 8px;
-  margin: 16px -4px 0;
+  margin: clamp(10px, 2svh, 16px) -4px 0;
   padding: 4px;
   overflow-x: auto;
   scroll-snap-type: x proximity;

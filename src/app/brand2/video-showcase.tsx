@@ -126,49 +126,55 @@ export function VideoShowcase({
 
   return (
     <div ref={root} className="vs">
-      <div
-        className="vs-frame"
-        style={{ aspectRatio: `${items[0].w} / ${items[0].h}` }}
-      >
-        <div className="vs-stage" data-out={out || undefined}>
-          {/* biome-ignore lint/a11y/useMediaCaption: silent product capture, no audio track */}
-          <video
-            ref={video}
-            key={current.id}
-            className="vs-video"
-            src={loaded ? current.src : undefined}
-            poster={current.poster}
-            width={current.w}
-            height={current.h}
-            muted
-            playsInline
-            loop={single}
-            preload={loaded ? "auto" : "none"}
-            aria-label={current.name}
-            onEnded={() => {
-              if (still) {
-                setAsked(false);
-                return;
-              }
-              if (!single) setAt((shown + 1) % items.length);
-            }}
-          />
-        </div>
-        {still && !asked && (
-          <button
-            type="button"
-            className="vs-play"
-            onClick={() => setAsked(true)}
-            aria-label={`${labels.play}: ${current.name}`}
-          >
-            <Play
-              className="size-5"
-              strokeWidth={2}
-              fill="currentColor"
-              aria-hidden
+      <div className="vs-box">
+        <div
+          className="vs-frame"
+          style={
+            {
+              aspectRatio: `${items[0].w} / ${items[0].h}`,
+              "--ar": items[0].w / items[0].h,
+            } as CSSProperties
+          }
+        >
+          <div className="vs-stage" data-out={out || undefined}>
+            <video
+              ref={video}
+              key={current.id}
+              className="vs-video"
+              src={loaded ? current.src : undefined}
+              poster={current.poster}
+              width={current.w}
+              height={current.h}
+              muted
+              playsInline
+              loop={single}
+              preload={loaded ? "auto" : "none"}
+              aria-label={current.name}
+              onEnded={() => {
+                if (still) {
+                  setAsked(false);
+                  return;
+                }
+                if (!single) setAt((shown + 1) % items.length);
+              }}
             />
-          </button>
-        )}
+          </div>
+          {still && !asked && (
+            <button
+              type="button"
+              className="vs-play"
+              onClick={() => setAsked(true)}
+              aria-label={`${labels.play}: ${current.name}`}
+            >
+              <Play
+                className="size-5"
+                strokeWidth={2}
+                fill="currentColor"
+                aria-hidden
+              />
+            </button>
+          )}
+        </div>
       </div>
       {!single && (
         <ul className="vs-list" aria-label={labels.pick}>
