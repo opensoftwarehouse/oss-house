@@ -1,7 +1,10 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check, GitCommitHorizontal, Star } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { t } from "@/i18n/generated";
+import { Avatars } from "./_shared/avatars";
+import { github, type ProjectId, projects } from "./projects";
+import { TileGrid } from "./tile-grid";
 import { Timeline } from "./timeline";
 import "./tiles.css";
 
@@ -11,45 +14,111 @@ import "./tiles.css";
 // deskline's four steps, partyline's crew and connection modes, Converter
 // Hub's formats, garden-log's formula and crop coefficients.
 export function Tiles() {
-  const T = t.app.brand2.page.tiles;
+  const L = t.app.brand2;
+  const T = L.page.tiles;
+  const C = L.common;
   const tiles: {
     key: "libs" | "desktop" | "realtime" | "terminal" | "browser" | "data";
+    id: ProjectId;
     ctx: string;
     win: ReactNode;
   }[] = [
-    { key: "libs", ctx: "better-intl", win: <Libs /> },
-    { key: "desktop", ctx: "facet", win: <Desktop /> },
-    { key: "realtime", ctx: "deskline", win: <Realtime /> },
-    { key: "terminal", ctx: "partyline", win: <Terminal /> },
-    { key: "browser", ctx: "Converter Hub", win: <Browser /> },
-    { key: "data", ctx: "garden-log", win: <Data /> },
+    { key: "libs", id: "better-intl", ctx: "better-intl", win: <Libs /> },
+    { key: "desktop", id: "facet", ctx: "facet", win: <Desktop /> },
+    { key: "realtime", id: "deskline", ctx: "deskline", win: <Realtime /> },
+    { key: "terminal", id: "partyline", ctx: "partyline", win: <Terminal /> },
+    {
+      key: "browser",
+      id: "converter-hub",
+      ctx: "Converter Hub",
+      win: <Browser />,
+    },
+    { key: "data", id: "garden-log", ctx: "garden-log", win: <Data /> },
   ];
 
   return (
-    <ol className="tl-grid">
-      {tiles.map((tile, i) => {
+    <TileGrid
+      cards={tiles.map((tile, i) => {
         const copy = T[tile.key];
-        return (
-          <li key={tile.key} className="tl">
-            <div className="tl-top" aria-hidden>
-              <Timeline className="tl-win">
-                <div className="tl-win-bar">
-                  <Logo compact animate={false} className="tl-win-logo" />
-                  <span>oss house</span>
-                  <span className="tl-win-ctx">{tile.ctx}</span>
+        const num = String(i + 1).padStart(2, "0");
+        const p = projects.find((x) => x.id === tile.id);
+        return {
+          key: tile.key,
+          label: `${copy.title}. ${T.flip}`,
+          closeLabel: `${T.back}: ${copy.title}`,
+          closeText: T.backShort,
+          front: (
+            <>
+              <div className="tl-top" aria-hidden>
+                <Timeline className="tl-win">
+                  <div className="tl-win-bar">
+                    <Logo compact animate={false} className="tl-win-logo" />
+                    <span>oss house</span>
+                    <span className="tl-win-ctx">{tile.ctx}</span>
+                  </div>
+                  <div className="tl-win-body">{tile.win}</div>
+                </Timeline>
+              </div>
+              <div className="tl-text">
+                <div className="tl-meta" aria-hidden>
+                  <span className="tl-num">{num}</span>
+                  <i />
+                  <span className="tl-peek">{p?.name ?? tile.ctx}</span>
                 </div>
-                <div className="tl-win-body">{tile.win}</div>
-              </Timeline>
-            </div>
-            <div className="tl-text">
-              <span className="tl-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{copy.title}</h3>
-              <p>{copy.body}</p>
-            </div>
-          </li>
-        );
+                <h3>{copy.title}</h3>
+                <p>{copy.body}</p>
+              </div>
+            </>
+          ),
+          back: p ? (
+            <>
+              <div className="tl-back-top" aria-hidden>
+                <span className="tl-num">{num}</span>
+                <span>{T.behind}</span>
+              </div>
+              <div className="tl-back-main">
+                <h3 className="tl-back-name">{p.name}</h3>
+                <p className="tl-back-what">{L.projects[p.id].what}</p>
+                <ul className="tl-back-meta">
+                  <li>{p.lang}</li>
+                  <li>
+                    <Star aria-hidden /> {p.stars}
+                    <span className="sr-only"> {C.stars}</span>
+                  </li>
+                  <li>
+                    <GitCommitHorizontal aria-hidden /> {p.commits}
+                    <span className="sr-only"> {C.commits}</span>
+                  </li>
+                  <li className="tl-back-live">
+                    <i aria-hidden />
+                    {p.private
+                      ? C.private
+                      : p.serverless
+                        ? C.serverless
+                        : C.open}
+                  </li>
+                </ul>
+              </div>
+              <div className="tl-back-links">
+                <Avatars users={p.authors} size={24} />
+                {!p.private && (
+                  <a href={github(p)} target="_blank" rel="noreferrer">
+                    {C.source}
+                    <ArrowUpRight aria-hidden />
+                  </a>
+                )}
+                {p.site && (
+                  <a href={p.site} target="_blank" rel="noreferrer">
+                    {C.site}
+                    <ArrowUpRight aria-hidden />
+                  </a>
+                )}
+              </div>
+            </>
+          ) : null,
+        };
       })}
-    </ol>
+    />
   );
 }
 
