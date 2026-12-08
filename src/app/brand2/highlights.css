@@ -1,102 +1,658 @@
-/* Highlights: cal.com's step accordion. Rows on the left, the product on the
-   right; the open row traces a ring along its border and hands over. */
+/* Highlights: the house's desktop (desk/desk.css) and, in its Browser window,
+   tabs for our open projects, an address bar that searches them, and live
+   iframes for the sites that allow it. */
+
+/* One viewport, like the video section: the head and the caption keep their
+   height, the browser takes the rest (container units). */
+.ob-section.hl-section {
+  @media (min-width: 768px) and (orientation: landscape) {
+    display: flex;
+    flex-direction: column;
+    height: max(100svh, 700px);
+    padding-top: calc(68px + clamp(12px, 2.4svh, 28px));
+    padding-bottom: clamp(12px, 2.4svh, 28px);
+    scroll-margin-top: 0;
+    & > .ob-section-head {
+      gap: clamp(8px, 1.4svh, 16px);
+      margin-bottom: clamp(12px, 2.4svh, 28px);
+    }
+    & .ob-h2 {
+      font-size: clamp(1.75rem, 4.4svh, 3rem);
+    }
+    & > .hl {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+  }
+}
 .hl {
   display: grid;
-  gap: 8px;
-  @media (min-width: 1024px) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 40px;
-    align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  @media (min-width: 768px) and (orientation: landscape) {
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 }
-.hl-list {
-  display: grid;
-  gap: 8px;
+.hl-box {
+  min-height: 0;
+  @media (min-width: 768px) and (orientation: landscape) {
+    container-type: size;
+    min-height: 260px;
+    & > .os {
+      height: 100cqh;
+    }
+  }
 }
-.hl-row {
+
+/* tab strip: the title bar of the Browser window */
+.hl-app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.hl-tablist {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hl-tab {
   position: relative;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  display: flex;
+  align-items: center;
+  flex: 0 1 132px;
+  min-width: 112px;
+  height: 100%;
+  border-radius: 9px 9px 0 0;
   color: var(--muted-foreground);
-  transition:
-    background-color 200ms var(--ease-out),
-    box-shadow 200ms ease,
-    color 200ms ease;
+  transition: background-color 150ms var(--ease-out);
+  & > [role="tab"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px 0 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: inherit;
+    text-align: left;
+    & > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  &[data-on] {
+    background: var(--bar);
+    color: var(--foreground);
+    /* the bar and the tab read as one piece */
+    box-shadow: 0 1px 0 var(--bar);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:not([data-on]):hover {
+      background: oklch(1 0 0 / 0.05);
+    }
+  }
+}
+.hl-glyph {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  .hl-tab[data-on] & {
+    color: var(--ob-yellow);
+  }
+}
+.hl-x,
+.hl-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border-radius: 6px;
+  color: inherit;
+  /* a bigger target than the glyph, on touch too */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px -2px;
+  }
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12);
+      background: var(--chip);
+      color: var(--foreground);
     }
   }
-  &[data-open] {
-    background: oklch(1 0 0 / 0.04);
-    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16);
+}
+.hl-x {
+  position: relative;
+  &::before {
+    position: absolute;
+  }
+}
+.hl-plus {
+  position: relative;
+  align-self: center;
+  margin: 0 0 0 4px;
+  color: var(--muted-foreground);
+}
+/* toolbar */
+.hl-tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--bar);
+  box-shadow: 0 1px 0 oklch(1 0 0 / 0.08);
+}
+.hl-nav {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:disabled):hover {
+      background: var(--chip);
+      color: var(--foreground);
+    }
+  }
+  &:not(:disabled):active {
+    scale: var(--press);
+  }
+}
+.hl-omni {
+  position: relative;
+  @media (max-width: 767px) {
+    position: static;
+  }
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  margin-inline: 4px;
+  height: 32px;
+  border-radius: 999px;
+  background: oklch(0.145 0.003 285);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  &:focus-within {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+  & > input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding-right: 14px;
+    border-radius: inherit;
+    background: none;
     color: var(--foreground);
-  }
-}
-.hl-title {
-  & button {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    width: 100%;
-    min-height: 56px;
-    padding: 16px 18px;
-    border-radius: 12px;
-    text-align: left;
-    font-size: 1.0625rem;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: inherit;
-    cursor: pointer;
-    transition: scale 160ms var(--ease-out);
-    &:active {
-      scale: var(--press-wide);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    outline: none;
+    &::placeholder {
+      color: oklch(0.55 0.006 285);
     }
   }
 }
-.hl-num {
+.hl-lock {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  color: oklch(0.6 0.006 285);
+}
+.hl-drop {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  @media (max-width: 767px) {
+    inset: calc(100% + 2px) 8px auto;
+  }
+  z-index: 40;
+  max-height: min(320px, 50cqh);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 14px;
+  background: oklch(0.2 0.003 285);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.14),
+    0 24px 60px -12px #000;
+  & > [role="option"] {
+    display: grid;
+    grid-template-columns: 24px auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 0.8125rem;
+    &[data-on] {
+      background: var(--chip);
+    }
+    & > b {
+      font-weight: 600;
+    }
+    @media (max-width: 767px) {
+      grid-template-columns: 24px auto minmax(0, 1fr);
+      & > .hl-opt-what {
+        display: none;
+      }
+    }
+  }
+}
+.hl-opt-url {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: oklch(0.6 0.006 285);
+}
+.hl-opt-what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+
+/* loading: a thin bar that creeps until onLoad, then clears */
+.hl-prog {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--ring);
+  transform-origin: left;
+  scale: 0 1;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out) 100ms;
+  &[data-on] {
+    opacity: 1;
+    transition: none;
+    animation: hl-load 6s var(--ease-out) forwards;
+  }
+}
+@keyframes hl-load {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 0.9 1;
+  }
+}
+
+/* the page area: a visible frame, so the page scroll stays easy to reach */
+.hl-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 8px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: oklch(0.145 0.003 285);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.1);
+}
+.hl-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  &[hidden] {
+    display: none;
+  }
+}
+.hl-hint {
+  position: absolute;
+  inset: auto 0 14px;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: oklch(0.16 0.003 285 / 0.9);
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.14);
+  font-size: 0.75rem;
+  color: var(--foreground);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out);
+  &[data-on] {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+/* our own pages */
+.hl-pg {
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(14px, 3cqh, 40px) clamp(14px, 4cqw, 48px);
+  overflow-y: auto;
+  color: var(--foreground);
+}
+.hl-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.1;
+  pointer-events: none;
+}
+.hl-new,
+.hl-nf {
+  justify-content: center;
+}
+.hl-find-wrap {
+  display: contents;
+}
+.hl-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: oklch(0.2 0.003 285 / 0.85);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12);
+  color: var(--muted-foreground);
+  &:focus-within {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+  & > input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    outline: none;
+    &::placeholder {
+      color: oklch(0.55 0.006 285);
+    }
+  }
+}
+.hl-dials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 10px;
+  width: min(100%, 860px);
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.hl-dial {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 8px 10px;
+  border-radius: 14px;
+  background: oklch(0.185 0.003 285 / 0.85);
+  box-shadow: inset 0 0 0 1px var(--ob-edge);
+  transition:
+    background-color 150ms var(--ease-out),
+    scale 150ms var(--ease-out);
+  & > b {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  & > small {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: oklch(0.6 0.006 285);
+  }
+  &:active {
+    scale: var(--press);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: oklch(0.23 0.003 285 / 0.95);
+    }
+  }
+}
+.hl-dial-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--chip, oklch(1 0 0 / 0.07));
+  color: var(--ob-yellow);
+  & > .hl-glyph {
+    width: 20px;
+    height: 20px;
+  }
+  [role="option"] & {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    & > .hl-glyph {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+.hl-code {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: oklch(0.55 0.006 285);
+  letter-spacing: 0.16em;
+  color: var(--ob-yellow);
 }
-.hl-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms var(--ease-out);
-  .hl-row[data-open] > & {
-    grid-template-rows: 1fr;
-    transition-duration: 300ms;
-  }
+.hl-pg-title {
+  font-size: clamp(1.125rem, 2.4cqh, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
 }
-.hl-panel-in {
-  min-height: 0;
-  overflow: hidden;
-  padding-inline: 18px 18px;
-  opacity: 0;
-  transition: opacity 120ms ease;
-  .hl-row[data-open] & {
-    opacity: 1;
-    transition-duration: 250ms;
-    transition-delay: 80ms;
-  }
-}
-.hl-what {
-  max-width: 44ch;
-  padding-bottom: 14px;
+.hl-pg-body {
+  max-width: 52ch;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted-foreground);
+  text-align: center;
   text-wrap: pretty;
+  & b {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+}
+.hl-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ob-yellow);
+  color: oklch(0.2 0.02 94);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 150ms var(--ease-out);
+  &:active {
+    scale: var(--press);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+/* a site that cannot be framed: its capture behind, dimmed */
+.hl-blocked {
+  justify-content: center;
+}
+.hl-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.22;
+  filter: grayscale(1) blur(1px);
+  pointer-events: none;
+  & .shot {
+    height: 100%;
+  }
+  & img,
+  & .shot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+.hl-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 460px;
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: oklch(0.185 0.003 285 / 0.92);
+  box-shadow:
+    0 0 0 1px var(--ob-edge-2),
+    0 30px 80px -30px #000;
+  & .hl-dial-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    & > .hl-glyph {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+
+/* a project with no site: its repository as a page */
+.hl-repo {
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(20px, 4cqw, 56px);
+  @media (max-width: 767px) {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+.hl-repo-text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+  flex: 1 1 0;
+  max-width: 460px;
+  & .hl-pg-body {
+    text-align: left;
+  }
+}
+.hl-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: oklch(0.6 0.006 285);
+  & > .hl-glyph {
+    color: var(--ob-yellow);
+  }
+}
+.hl-repo-name {
+  font-size: clamp(1.75rem, 5cqh, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.hl-repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: oklch(0.6 0.006 285);
+}
+.hl-repo-shot {
+  align-self: center;
+  flex: 1 1 0;
+  max-width: 520px;
+  min-width: 0;
+  @media (max-width: 767px) {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* caption */
+.hl-info {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding-inline: 2px;
+  animation: hl-info 400ms var(--ease-out);
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+@keyframes hl-info {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.hl-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hl-what {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.hl-meta {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: oklch(0.55 0.006 285);
 }
 .hl-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding-bottom: 18px;
+  gap: 18px;
   font-size: 0.875rem;
   font-weight: 500;
+  white-space: nowrap;
   & a,
   & span {
     display: inline-flex;
@@ -107,6 +663,7 @@
   & a {
     color: var(--foreground);
     text-underline-offset: 4px;
+    cursor: pointer;
     @media (hover: hover) and (pointer: fine) {
       &:hover {
         text-decoration: underline;
@@ -118,100 +675,25 @@
   }
 }
 
-/* The ring: pathLength 1, so the offset runs 1 to 0 whatever the size. */
-.hl-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  & rect {
-    x: 0.75px;
-    y: 0.75px;
-    width: calc(100% - 1.5px);
-    height: calc(100% - 1.5px);
-    fill: none;
-    stroke: oklch(0.88 0.18 94);
-    stroke-width: 1.5px;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: hl-trace 6500ms linear forwards paused;
-    .hl-row[data-running] & {
-      animation-play-state: running;
-    }
-  }
-}
-@keyframes hl-trace {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* The product: a plate with a dot-grid texture and the window on top. */
-.hl-plate {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--ob-card);
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0.42;
-    background-image: radial-gradient(
-      oklch(1 0 0 / 0.22) 1px,
-      transparent 1.25px
-    );
-    background-size: 7px 7px;
-    mask-image: linear-gradient(135deg, black, transparent 85%);
-  }
-  & .shot,
-  & .mini {
-    --sh-radius: 12px;
-    position: relative;
-    box-shadow:
-      0 0 0 1px oklch(1 0 0 / 0.12),
-      0 30px 60px -24px oklch(0 0 0 / 0.8);
-  }
-  &.is-inline {
-    padding: 16px 16px 0;
-    margin-bottom: 18px;
-    @media (min-width: 1024px) {
-      display: none;
-    }
-  }
-  &.is-side {
-    display: none;
-    @media (min-width: 1024px) {
-      display: block;
-      position: sticky;
-      top: 96px;
-      padding: 32px 32px 0;
-      min-height: 420px;
-    }
-  }
-}
-.hl-swap {
-  transition:
-    opacity 260ms var(--ease-out),
-    transform 260ms var(--ease-out),
-    filter 260ms var(--ease-out);
-  &[data-out] {
-    opacity: 0;
-    transform: scale(0.985);
-    filter: blur(2px);
-    transition-duration: 200ms;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hl-row,
-  .hl-panel,
-  .hl-panel-in,
-  .hl-swap {
+  .hl-tab,
+  .hl-dial,
+  .hl-hint,
+  .hl-big,
+  .hl-prog {
     transition: none;
   }
+  .hl-prog[data-on] {
+    animation: none;
+    scale: 0.6 1;
+  }
+  .hl-info {
+    animation: none;
+  }
+}
+
+/* the field draws its own focus ring */
+.os-win .hl-omni > input:focus-visible,
+.os-win .hl-find > input:focus-visible {
+  outline: none;
 }
