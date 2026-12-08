@@ -1,0 +1,25 @@
+# OSS House
+
+> OSS House is a two-person software house (di0rio and luannzin). We build software for other companies and keep our own projects open source: thirteen projects, twelve of them public on GitHub.
+
+We work in small, shipped steps: talk through the problem, build in the open where you can follow and review the code, and hand over code you own. The site is available in English and Portuguese (pt-BR).
+
+## Projects
+
+- [better-intl](https://github.com/luannzin/better-intl): Typed, file-based i18n for Next.js.
+- [echo](https://github.com/luannzin/echo): Offline note taker that learns with you; no account, no AI key.
+- [converter-hub](https://github.com/di0rio/Converter-Hub): File converters that run entirely in the browser; nothing is uploaded.
+- [garden-log](https://github.com/opensoftwarehouse/garden-log): Garden log that tells each bed how many liters it needs today.
+- [cd-ui](https://github.com/di0rio/cd-ui): Accessible React components on Base UI and Tailwind CSS v4, shipped as editable source.
+- [cd-skills](https://github.com/di0rio/cd-skills): AI coding skill for the smallest correct, safe, scoped change.
+- [oss-house](https://github.com/opensoftwarehouse/oss-house): This site. Next.js 16, two languages, built in the open.
+- [partyline](https://github.com/luannzin/partyline): Party game show in your terminal; friends join over LAN or the internet.
+- [deskline](https://github.com/luannzin/deskline): Remote desktop with no server to run.
+- [sightline](https://github.com/luannzin/sightline): Your screen as a link, live in the browser with sound, no server in the middle.
+- [hostline](https://github.com/luannzin/hostline): Your localhost as a link, opened in any browser, no account and no tunnel server.
+- [facet](https://github.com/di0rio/facet): One desktop window for Claude Code, Codex, Gemini, Grok, Cursor and OpenCode, on your own plans.
+- oss: a fast, realtime kanban for small teams; private while it is a demo.
+
+## Contact
+
+- GitHub organization: https://github.com/opensoftwarehouse
