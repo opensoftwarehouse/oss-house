@@ -1,0 +1,344 @@
+/* Lab: motion prototypes judged in the browser before they reach the page.
+   Built from brand2's tokens; nothing here is final styling. */
+.lab-hero {
+  padding-top: clamp(48px, 6vw, 72px);
+}
+.lab-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+}
+
+/* 01 · the snake tells it. The section is tall; the pin holds one screen
+   still while the scroll through it drives the drawing. */
+.lab-snake {
+  height: 420vh;
+  margin-top: var(--ob-pad);
+}
+.lab-snake-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  max-width: calc(var(--ob-w) + 2 * var(--ob-g));
+  margin-inline: auto;
+  padding: 88px var(--ob-g) 24px;
+}
+.lab-snake-head {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.lab-snake-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  transition: opacity 400ms ease;
+  &[data-gone] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lab-nudge 1.6s var(--ease-in-out) infinite;
+  }
+}
+@keyframes lab-nudge {
+  50% {
+    translate: 0 4px;
+  }
+}
+/* the fit box takes whatever height the title leaves; the stage is the
+   largest box of the drawing's ratio inside it, so the cards' percentages
+   always land on the drawing */
+.lab-snake-fit {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.lab-snake-stage {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--r));
+  aspect-ratio: var(--r);
+  & svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+.lab-snake-route {
+  fill: none;
+  stroke: var(--ob-edge-3);
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+.lab-snake-body {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lab-snake-skull {
+  fill: var(--foreground);
+}
+.lab-snake-tongue {
+  fill: none;
+  stroke: var(--ob-yellow);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: left center;
+  scale: 0 1;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lab-flick 620ms var(--ease-out) 80ms;
+    /* at the end it keeps tasting the air, every couple of seconds */
+    [data-done] & {
+      animation: lab-taste 3s var(--ease-out) 80ms infinite;
+    }
+  }
+}
+@keyframes lab-flick {
+  30%,
+  60% {
+    scale: 1 1;
+  }
+}
+/* the same flick in the first fifth, then a pause, looped */
+@keyframes lab-taste {
+  6%,
+  12% {
+    scale: 1 1;
+  }
+  20% {
+    scale: 0 1;
+  }
+}
+.lab-snake-stop {
+  fill: var(--background);
+  stroke: var(--ob-edge-3);
+  stroke-width: 2;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+  &[data-on] {
+    fill: var(--ob-yellow);
+    stroke: var(--ob-yellow);
+  }
+}
+.lab-snake-card {
+  display: grid;
+  gap: 6px;
+  width: min(300px, 26vw);
+  & h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  & p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+  .lab-snake-stage > & {
+    position: absolute;
+    translate: -50% 36px;
+    opacity: 0;
+    filter: blur(6px);
+    transition:
+      opacity 500ms var(--ease-out),
+      filter 500ms var(--ease-out),
+      translate 500ms var(--ease-out);
+    &[data-side="above"] {
+      translate: -50% calc(-100% - 36px);
+    }
+    &[data-on] {
+      opacity: 1;
+      filter: none;
+    }
+    &:not([data-on])[data-side="below"] {
+      translate: -50% 56px;
+    }
+    &:not([data-on])[data-side="above"] {
+      translate: -50% calc(-100% - 16px);
+    }
+  }
+}
+.lab-snake-cta {
+  position: absolute;
+  translate: -85% 44px;
+  opacity: 0;
+  scale: 0.9;
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-out),
+    scale 400ms var(--ease-out),
+    background-color 150ms ease;
+  [data-done] & {
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+    background: var(--ob-yellow);
+  }
+}
+.lab-snake-panel {
+  display: grid;
+  height: 200px;
+  align-content: end;
+  & .lab-snake-card {
+    width: 100%;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ob-rise 450ms var(--ease-out);
+    }
+  }
+  & .ob-btn {
+    justify-self: start;
+    background: var(--ob-yellow);
+  }
+}
+
+/* 02 · open a project */
+.lab-morph {
+  padding-bottom: var(--ob-pad);
+}
+.lab-morph-grid {
+  display: grid;
+  gap: var(--ob-gap);
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lab-morph-card {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  & .shot {
+    margin-bottom: 10px;
+    transition: translate 300ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .shot {
+      translate: 0 -4px;
+    }
+  }
+}
+.lab-morph-hole {
+  visibility: hidden;
+}
+.lab-morph-name {
+  font-weight: 500;
+}
+.lab-morph-what {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.lab-morph-over {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: start center;
+  padding: clamp(16px, 4vw, 48px);
+  background: oklch(0.1 0.003 285 / 0.86);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+}
+.lab-morph-panel {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  width: min(1100px, 100%);
+  margin-block: auto;
+}
+.lab-morph-info {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  & h3 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  & p {
+    max-width: 60ch;
+    color: var(--muted-foreground);
+  }
+  & .ob-actions {
+    margin-top: 6px;
+  }
+  /* the words arrive after the capture has landed */
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: ob-rise 500ms var(--ease-out) both;
+      animation-delay: calc(380ms + var(--i, 0) * 60ms);
+    }
+    & > :nth-child(2) {
+      --i: 1;
+    }
+    & > :nth-child(3) {
+      --i: 2;
+    }
+  }
+}
+.lab-morph-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--foreground);
+  color: var(--background);
+  transition: scale 160ms var(--ease-out);
+  &:active {
+    scale: var(--press);
+  }
+}
+
+/* The morph: the capture flies on an expo curve with a touch of blur
+   mid-flight; the overlay around it fades. */
+::view-transition-group(.lab-morph) {
+  /* above the overlay's fade, so it never flies under the dark backdrop */
+  z-index: 2;
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-image-pair(.lab-morph) {
+  animation-name: lab-via-blur;
+}
+@keyframes lab-via-blur {
+  35% {
+    filter: blur(2px);
+  }
+}
+::view-transition-new(.lab-fade):only-child {
+  animation: lab-fade-in 320ms ease both;
+}
+::view-transition-old(.lab-fade):only-child {
+  animation: lab-fade-in 240ms ease reverse both;
+}
+@keyframes lab-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.lab-morph),
+  ::view-transition-image-pair(.lab-morph),
+  ::view-transition-new(.lab-fade),
+  ::view-transition-old(.lab-fade) {
+    animation: none;
+  }
+}
