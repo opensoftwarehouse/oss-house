@@ -319,6 +319,13 @@ export default {
         en: "Web, desktop, terminal and realtime. Each front has a real project behind it.",
         pt: "Web, desktop, terminal e tempo real. Cada frente tem um projeto de verdade por trás.",
       },
+      flip: {
+        en: "Flip to see the project behind it",
+        pt: "Vire para ver o projeto por trás",
+      },
+      behind: { en: "The project behind it", pt: "O projeto por trás" },
+      back: { en: "Back to the card", pt: "Voltar ao card" },
+      backShort: { en: "back", pt: "voltar" },
       libs: {
         title: { en: "Typed libraries", pt: "Bibliotecas tipadas" },
         body: {
@@ -371,6 +378,71 @@ export default {
     highlights: {
       en: "Start with the highlights.",
       pt: "Comece pelos destaques.",
+    },
+    desk: {
+      plate: { en: "The house's browser", pt: "O navegador da casa" },
+      desktop: { en: "The house's desktop", pt: "A área de trabalho da casa" },
+      os: { en: "oss os", pt: "oss os" },
+      dock: { en: "Apps", pt: "Aplicativos" },
+      apps: {
+        browser: { en: "Browser", pt: "Navegador" },
+        terminal: { en: "Terminal", pt: "Terminal" },
+        files: { en: "Files", pt: "Arquivos" },
+      },
+      minimize: { en: "Minimize", pt: "Minimizar" },
+      maximize: { en: "Maximize", pt: "Maximizar" },
+      restore: { en: "Restore", pt: "Restaurar" },
+      terminalInput: { en: "Terminal command", pt: "Comando do terminal" },
+      terminalOut: { en: "Terminal output", pt: "Saída do terminal" },
+      fileList: { en: "List view", pt: "Ver em lista" },
+      fileGrid: { en: "Grid view", pt: "Ver em grade" },
+      fileFolders: { en: "Project folders", pt: "Pastas dos projetos" },
+      preview: { en: "Preview", pt: "Pré-visualização" },
+      previewEmpty: {
+        en: "Select a project to preview it",
+        pt: "Selecione um projeto para ver",
+      },
+      openInBrowser: { en: "Open in Browser", pt: "Abrir no Navegador" },
+      icons: { en: "Desktop", pt: "Área de trabalho" },
+      iconProjects: { en: "Projects", pt: "Projetos" },
+      iconReadme: { en: "README", pt: "README" },
+      tabs: { en: "Open projects", pt: "Projetos abertos" },
+      newTab: { en: "New tab", pt: "Nova aba" },
+      notFoundTab: { en: "Not found", pt: "Não encontrado" },
+      close: { en: "Close", pt: "Fechar" },
+      back: { en: "Back", pt: "Voltar" },
+      forward: { en: "Forward", pt: "Avançar" },
+      reload: { en: "Reload", pt: "Recarregar" },
+      openReal: { en: "Open in a real tab", pt: "Abrir em uma aba de verdade" },
+      address: { en: "Address", pt: "Endereço" },
+      suggestions: { en: "Projects", pt: "Projetos" },
+      search: { en: "Search our projects", pt: "Buscar nos nossos projetos" },
+      searchHint: {
+        en: "Search our projects or type an address",
+        pt: "Busque nos nossos projetos ou digite um endereço",
+      },
+      notFound: {
+        en: "We couldn't find that page",
+        pt: "Não achamos essa página",
+      },
+      notFoundBody: {
+        en: "is not one of our open projects. Try one of these:",
+        pt: "não é um dos nossos projetos abertos. Tente um destes:",
+      },
+      blocked: {
+        en: "This site can't be embedded",
+        pt: "Este site não pode ser incorporado",
+      },
+      blockedBody: {
+        en: "doesn't allow itself to be shown inside other pages. It works fine on its own.",
+        pt: "não permite ser exibido dentro de outras páginas. Funciona normalmente por conta própria.",
+      },
+      open: { en: "Open it", pt: "Abrir" },
+      viewSource: { en: "View source", pt: "Ver o código" },
+      hint: {
+        en: "This is live: scroll and click inside",
+        pt: "Isto é ao vivo: role e clique aqui dentro",
+      },
     },
     house: {
       title: { en: "One house, many fronts.", pt: "Uma casa, várias frentes." },
@@ -453,7 +525,45 @@ export default {
         },
       },
     },
-    clone: { en: "Copy", pt: "Copiar" },
+    ai: {
+      title: { en: "Ask anything", pt: "Pergunte qualquer coisa" },
+      label: { en: "Ask about OSS House", pt: "Pergunte sobre a OSS House" },
+      placeholder: {
+        en: "Ask about OSS House…",
+        pt: "Pergunte sobre a OSS House…",
+      },
+      send: { en: "Ask", pt: "Perguntar" },
+      thinking: { en: "Thinking…", pt: "Pensando…" },
+      chips: {
+        build: { en: "Can you build my app?", pt: "Vocês fazem meu app?" },
+        stack: { en: "What stack do you use?", pt: "Que stack vocês usam?" },
+        open: {
+          en: "Is it really all open source?",
+          pt: "É tudo código aberto mesmo?",
+        },
+        reach: { en: "How do I reach you?", pt: "Como falo com vocês?" },
+      },
+      unknown: {
+        en: "I only know what is on this page, and I could not find that. Talk to us and a human will answer:",
+        pt: "Eu só sei o que está nesta página e não achei isso. Fala com a gente que uma pessoa responde:",
+      },
+      talk: { en: "talk to us", pt: "fala com a gente" },
+      local: {
+        en: "Answers come from this page. Nothing leaves your browser.",
+        pt: "As respostas vêm desta página. Nada sai do seu navegador.",
+      },
+      other: { en: "Ask in another AI", pt: "Pergunte em outra IA" },
+      prompt: {
+        en: "Tell me about OSS House (https://github.com/opensoftwarehouse), the two-person open source software house:",
+        pt: "Me conte sobre a OSS House (https://github.com/opensoftwarehouse), a casa de software open source de duas pessoas:",
+      },
+    },
+    proof: {
+      stars: { en: "stars", pt: "estrelas" },
+      commits: { en: "commits", pt: "commits" },
+      open: { en: "open source", pt: "código aberto" },
+      serverless: { en: "with no server", pt: "sem servidor" },
+    },
     copied: { en: "Copied", pt: "Copiado" },
     foot: {
       people: { en: "People", pt: "Pessoas" },

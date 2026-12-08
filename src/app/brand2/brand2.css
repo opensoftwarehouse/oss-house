@@ -3,6 +3,20 @@
    numbered tiles with small product windows, a dithered isometric house, a
    findings-style list and an FAQ.
    One container (1240px of content, fluid gutters) holds every section. */
+/* Tailwind v4 dropped the pointer on buttons: every clickable gets it back */
+.ob
+:is(
+  a[href],
+  button,
+  summary,
+  label[for],
+  select,
+  [role="button"],
+  [role="tab"],
+  [role="link"]
+):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
 .ob[data-scheme] {
   --ob-w: 1240px;
   --ob-g: clamp(20px, 4vw, 64px);
@@ -144,9 +158,19 @@
     translate 220ms var(--ease-out),
     width 220ms var(--ease-out),
     opacity 150ms ease;
+  /* at rest it marks the section being read, quieter than a hover */
+  [data-cur] > & {
+    opacity: 0.45;
+  }
   [data-on] > & {
     opacity: 1;
   }
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 150ms ease;
+  }
+}
+.ob-links a[aria-current] {
+  color: var(--foreground);
 }
 .ob-head-end {
   justify-self: end;
@@ -308,6 +332,8 @@
 
 /* Hero: the headline on the left, the snake over its dither field on the right. */
 .ob-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   gap: 16px;
@@ -430,25 +456,6 @@
     color: var(--muted-foreground);
   }
 }
-.ob-stack {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  margin-top: var(--ob-head-gap);
-  & p {
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-  }
-  & ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 32px;
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    color: oklch(0.62 0.006 285);
-  }
-}
 
 /* Numbered tiles */
 .tl-grid {
@@ -460,17 +467,21 @@
   @media (min-width: 680px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* bento: 2+1+1 over 1+1+2; wide cards give their window twice the room */
   @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    & > .tl:nth-child(1),
+    & > .tl:nth-child(6) {
+      grid-column: span 2;
+    }
+    & > .tl:nth-child(-n + 6):not(:nth-child(1), :nth-child(6)) {
+      grid-column: span 1;
+    }
   }
 }
+/* the card itself (faces, flip) lives in tiles.css */
 .tl {
   display: grid;
-  grid-template-rows: auto 1fr;
-  border-radius: 8px;
-  background: var(--ob-card);
-  box-shadow: inset 0 0 0 1px var(--ob-edge);
-  overflow: hidden;
 }
 .tl-top {
   padding: 24px 24px 0;
@@ -663,33 +674,77 @@
   color: oklch(0.55 0.006 285);
 }
 
-/* The house */
+/* The house: a landscape stage with the copy over its calm sky, the house
+   standing in the scene (house-scape.tsx), and the chips in a clean row below. */
 .ob-house {
   display: grid;
-  gap: var(--ob-gap);
-  align-items: center;
+  gap: 28px;
+}
+.ob-house-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 24px;
   @media (min-width: 1024px) {
-    grid-template-columns: 5fr 7fr;
+    min-height: clamp(560px, 40vw, 760px);
+    align-content: start;
+    padding-top: 12px;
   }
 }
 .ob-house-copy {
   display: grid;
   gap: 16px;
   justify-items: start;
+  @media (min-width: 1024px) {
+    max-width: 440px;
+  }
   & .ob-btn {
     margin-top: 8px;
   }
 }
-.ob-house-art {
+/* edge to edge: the landscape under the copy on desktop, a block under it
+   on small screens */
+.ob-house-scene {
+  --dither-ink: 214 216 222;
+  --dither-accent: 255 212 4;
   position: relative;
-  display: grid;
-  gap: 16px;
-  --house-ink: oklch(0.96 0 0);
-  --house-lit: oklch(0.88 0.18 94);
-  @media (min-width: 640px) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+  order: 1;
+  width: 100vw;
+  height: clamp(340px, 100vw, 440px);
+  margin-inline: calc(50% - 50vw);
+  @media (min-width: 1024px) {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    height: auto;
+    margin-inline: 0;
+    translate: -50% 0;
+    z-index: -1;
   }
+}
+.ob-house-land {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+  pointer-events: none;
+  /* the worker thins the dots toward the top and the copy; this finishes the edge */
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 14%,
+    #000 90%,
+    transparent
+  );
+}
+/* the house, drawn in the landscape's own ink on its dot grid */
+.ob-house-plot {
+  position: absolute;
+  --house-ink: rgb(244 244 244);
+  --house-lit: rgb(255 212 4);
+}
+.ob-house-plot .hs-canvas {
+  width: 100%;
+  height: 100%;
 }
 .hs-canvas {
   display: block;
@@ -697,9 +752,9 @@
   height: clamp(280px, 40vw, 480px);
 }
 .ob-chips {
-  display: grid;
-  gap: 8px;
-  align-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
   & li {
     display: flex;
     align-items: center;
@@ -793,47 +848,21 @@
 .ob-close .ob-actions {
   margin-top: 8px;
 }
-.ob-clone {
+.ob-close-title {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-wrap: balance;
+}
+.ob-close-proof {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  margin-top: 8px;
-  padding: 8px 8px 8px 16px;
-  border-radius: 8px;
-  background: var(--ob-card);
-  box-shadow: inset 0 0 0 1px var(--ob-edge);
-  & code {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-  }
-  & button {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding-inline: 10px;
-    border-radius: 8px;
-    background: oklch(1 0 0 / 0.06);
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition:
-      background-color 150ms ease,
-      scale 160ms var(--ease-out);
-    &:active {
-      scale: var(--press);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        background: oklch(1 0 0 / 0.1);
-      }
-    }
-  }
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 /* Footer */

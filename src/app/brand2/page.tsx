@@ -8,17 +8,19 @@ import { setLocale, t } from "@/i18n/generated";
 import { Avatars } from "./_shared/avatars";
 import { GitHubMark } from "./_shared/github-mark";
 import { Shot } from "./_shared/shot";
-import { CloneLine, Highlights } from "./carousel";
+import { Highlights } from "./carousel";
 import { CountUp } from "./count-up";
 import { Faq } from "./faq";
 import { Header, NavLinks } from "./header";
 import { PeopleChip, ShotChip } from "./hero-chips";
-import { House } from "./house";
+import { HouseScene } from "./house-scape";
+import { Marquee } from "./marquee";
+import { marquee } from "./marquee-items";
 import { NavLogo } from "./nav-logo";
 import { ProjectIndex } from "./project-index";
-import { github, org, projects, totals } from "./projects";
+import { github, org, type ProjectId, projects, totals } from "./projects";
 import { Reveal } from "./reveal";
-import { HeroMark } from "./scene/hero-mark";
+import { HeroField, HeroMark } from "./scene/hero-mark";
 import { Materialise } from "./scene/materialise";
 import { Snake } from "./scene/snake";
 import { WordmarkFill } from "./scene/wordmark-fill";
@@ -38,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const highlights = [
+const highlights: ProjectId[] = [
   "deskline",
   "sightline",
   "hostline",
@@ -46,16 +48,6 @@ const highlights = [
   "converter-hub",
   "cd-ui",
   "cd-skills",
-];
-const stack = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Rust",
-  "Tauri",
-  "WebRTC",
-  "Tailwind CSS",
-  "Base UI",
 ];
 // each capability with the project that proves it
 const chips = [
@@ -76,9 +68,7 @@ export default async function Brand2() {
   const L = t.app.brand2;
   const C = L.common;
   const P = L.page;
-  const hl = highlights
-    .map((id) => projects.find((p) => p.id === id))
-    .filter((p) => p !== undefined);
+  const reachable = projects.filter((p) => !p.private);
   const people = ["di0rio", "luannzin"];
   const open = projects.filter((p) => !p.private).length;
   const chipShots = projects.flatMap((p) =>
@@ -126,11 +116,16 @@ export default async function Brand2() {
 
       <main id="main">
         <section className="ob-hero" aria-labelledby="ob-title">
+          <HeroField />
           <div className="ob-hero-copy">
             <h1 id="ob-title" className="ob-h1">
               <span className="ob-line" style={{ "--i": 0 } as CSSProperties}>
                 <span>
-                  {P.h1} <PeopleChip people={people} />
+                  {P.h1}{" "}
+                  <PeopleChip
+                    people={people}
+                    labels={{ people: C.people, projects: C.projects }}
+                  />
                 </span>
               </span>
               <span
@@ -162,6 +157,8 @@ export default async function Brand2() {
           </div>
         </section>
 
+        <Marquee caption={C.madeWith} items={marquee} />
+
         <section className="ob-statement" aria-label={C.projects} data-reveal>
           <p>{P.statement}</p>
           <dl>
@@ -175,17 +172,14 @@ export default async function Brand2() {
               </div>
             ))}
           </dl>
-          <div className="ob-stack">
-            <p>{C.madeWith}</p>
-            <ul>
-              {stack.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </div>
         </section>
 
-        <section className="ob-section" aria-labelledby="ob-window" data-reveal>
+        <section
+          id="window"
+          className="ob-section vs-section"
+          aria-labelledby="ob-window"
+          data-reveal
+        >
           <div className="ob-section-head is-center">
             <h2 id="ob-window" className="ob-h2">
               {P.window.title}
@@ -228,7 +222,11 @@ export default async function Brand2() {
           <Tiles />
         </section>
 
-        <section className="ob-section" aria-labelledby="ob-hl" data-reveal>
+        <section
+          className="ob-section hl-section"
+          aria-labelledby="ob-hl"
+          data-reveal
+        >
           <div className="ob-section-head">
             <span className="ob-idx" aria-hidden>
               02
@@ -237,7 +235,7 @@ export default async function Brand2() {
               {P.highlights}
             </h2>
           </div>
-          <Highlights projects={hl} labels={L} />
+          <Highlights projects={reachable} featured={highlights} labels={L} />
         </section>
 
         <section
@@ -245,34 +243,38 @@ export default async function Brand2() {
           aria-labelledby="ob-house"
           data-reveal
         >
-          <div className="ob-house-copy">
-            <span className="ob-idx" aria-hidden>
-              03
-            </span>
-            <h2 id="ob-house" className="ob-h2">
-              {P.house.title}
-            </h2>
-            <p className="ob-lead">{P.house.lead}</p>
-            <a href={org} className="ob-btn is-ghost is-small">
-              <GitHubMark />
-              {C.github}
-              <ArrowUpRight className="size-3.5" strokeWidth={2} aria-hidden />
-            </a>
+          <div className="ob-house-stage">
+            <HouseScene label="oss house" className="ob-house-scene" />
+            <div className="ob-house-copy">
+              <span className="ob-idx" aria-hidden>
+                03
+              </span>
+              <h2 id="ob-house" className="ob-h2">
+                {P.house.title}
+              </h2>
+              <p className="ob-lead">{P.house.lead}</p>
+              <a href={org} className="ob-btn is-ghost is-small">
+                <GitHubMark />
+                {C.github}
+                <ArrowUpRight
+                  className="size-3.5"
+                  strokeWidth={2}
+                  aria-hidden
+                />
+              </a>
+            </div>
           </div>
-          <div className="ob-house-art">
-            <House label="oss house" />
-            <ul className="ob-chips">
-              {chips.map(([key, tag]) => (
-                <li key={key}>
-                  <span className="ob-chip">
-                    <i />
-                    {P.house.chips[key]}
-                  </span>
-                  <span className="ob-chip is-tag">{tag}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="ob-chips">
+            {chips.map(([key, tag]) => (
+              <li key={key}>
+                <span className="ob-chip">
+                  <i />
+                  {P.house.chips[key]}
+                </span>
+                <span className="ob-chip is-tag">{tag}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section
@@ -353,6 +355,31 @@ export default async function Brand2() {
           </div>
           <Faq
             initial="contact"
+            projects={projects.map((p) => ({
+              id: p.id,
+              name: p.name,
+              what: L.projects[p.id].what,
+              lang: p.lang,
+              href: p.private
+                ? undefined
+                : (p.site ?? `https://github.com/${p.repo}`),
+            }))}
+            ai={{
+              title: P.ai.title,
+              label: P.ai.label,
+              placeholder: P.ai.placeholder,
+              send: P.ai.send,
+              thinking: P.ai.thinking,
+              chips: (["build", "stack", "open", "reach"] as const).map(
+                (key) => ({ key, text: P.ai.chips[key] }),
+              ),
+              unknown: P.ai.unknown,
+              talk: P.ai.talk,
+              local: P.ai.local,
+              other: P.ai.other,
+              prompt: P.ai.prompt,
+              orgHref: org,
+            }}
             items={faq.map((key) => ({
               key,
               q: P.faq[key].q,
@@ -367,7 +394,7 @@ export default async function Brand2() {
               <Snake className="w-48" />
             </Materialise>
           </div>
-          <h2 id="ob-close" className="ob-h2 is-center">
+          <h2 id="ob-close" className="ob-close-title">
             {C.closeTitle}
           </h2>
           <p className="ob-lead is-center">{C.closeLead}</p>
@@ -380,7 +407,21 @@ export default async function Brand2() {
               {C.github}
             </a>
           </div>
-          <CloneLine labels={L} />
+          <ul className="ob-close-proof">
+            {(
+              [
+                [`★ ${totals.stars}`, P.proof.stars],
+                [totals.commits, P.proof.commits],
+                [`${open}/${totals.projects}`, P.proof.open],
+                [totals.serverless, P.proof.serverless],
+              ] as const
+            ).map(([n, label]) => (
+              <li key={label} className="ob-chip">
+                <i aria-hidden />
+                {n} {label}
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
