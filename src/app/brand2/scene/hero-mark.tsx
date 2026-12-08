@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { DitherScene } from "./dither-scene";
-import type { SceneName } from "./engine";
+import { DitherScene, type FocusOn } from "./dither-scene";
 import { Snake } from "./snake";
 import "./scene.css";
 
@@ -52,20 +51,43 @@ export function useParallax(root: React.RefObject<HTMLElement | null>) {
   }, [root]);
 }
 
-/** Hero right column: a coarse dither field with the crisp snake on top. */
-export function HeroMark({
-  className,
-  scenes = ["orbit", "signal", "mesh", "topo"],
-}: {
-  className?: string;
-  scenes?: SceneName[];
-}) {
+/** Hero right column: the crisp snake; the dither field behind it is HeroField. */
+export function HeroMark({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useParallax(ref);
   return (
     <div ref={ref} className={cn("hero-mark", className)}>
-      <DitherScene className="hero-mark__field" scenes={scenes} />
       <Snake className="hero-mark__snake" />
     </div>
+  );
+}
+
+// strongest (brightest) at the snake, fainter with distance but present over the
+// whole hero; it only dissolves into the next section at the bottom
+const AROUND_MARK: FocusOn = {
+  target: () => document.querySelector(".hero-mark"),
+  r: 0.45,
+  min: 0.1,
+  fade: 0.22,
+};
+
+/** Hero backdrop: ONE full-bleed scene (shared seed, clock and rotation), bright
+ *  around the snake and faint everywhere else. Coarser dots on small screens keep it light. */
+export function HeroField() {
+  const [cell, setCell] = useState(4);
+  useEffect(() => {
+    setCell(matchMedia("(max-width: 767px)").matches ? 6 : 4);
+  }, []);
+  return (
+    <DitherScene
+      className="hero-field"
+      scenes={["topo", "mesh"]}
+      cell={cell}
+      fps={10}
+      mask="none"
+      interactive={false}
+      floor={0.12}
+      focus={AROUND_MARK}
+    />
   );
 }

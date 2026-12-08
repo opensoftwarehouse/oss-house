@@ -400,6 +400,54 @@ export type Field = {
   ): void;
 };
 
+/** Where the field is strongest. Everything is a canvas fraction; the
+ *  distance is measured in cells, so the falloff stays round. */
+export type Focus = {
+  x: number;
+  y: number;
+  /** distance (as a share of the width) at which the field has thinned out */
+  r: number;
+  /** weight kept far from the focus, 0..1 */
+  min?: number;
+  /** share of the height, from the bottom, over which the field dies out */
+  fade?: number;
+};
+
+/** Brightness steps of the ink: the paint loop picks a packed colour by level. */
+const LEVELS = 16;
+
+/** Per-cell falloff, computed once per size: `lit` thins the dots (kept
+ *  high so lines stay lines), `level` picks how bright they are. */
+function weigh(cols: number, rows: number, f: Focus) {
+  const lit = new Float32Array(cols * rows);
+  const level = new Uint8Array(cols * rows);
+  const min = f.min ?? 0;
+  const fade = f.fade ?? 0;
+  for (let j = 0; j < rows; j++) {
+    const down = fade ? smooth(clamp((1 - (j + 0.5) / rows) / fade)) : 1;
+    for (let i = 0; i < cols; i++) {
+      const d = Math.hypot(i + 0.5 - f.x * cols, j + 0.5 - f.y * rows) / cols;
+      // exponential decay (no flat core): visibly dimmer with every step away
+      const q = d / f.r;
+      const w = (min + (1 - min) * Math.exp(-2 * q)) * down;
+      const gone = clamp(w * 10); // empties only at the very bottom
+      lit[j * cols + i] = gone * (0.35 + 0.65 * w);
+      level[j * cols + i] = Math.round(gone * (0.05 + 0.95 * w) * (LEVELS - 1));
+    }
+  }
+  return { lit, level };
+}
+
+/** `color` at each brightness level (alpha scaled), packed RGBA */
+function ramp(color: number) {
+  const out = new Uint32Array(LEVELS);
+  for (let k = 0; k < LEVELS; k++) {
+    const a = Math.round(((color >>> 24) * k) / (LEVELS - 1));
+    out[k] = ((a << 24) | (color & 0xffffff)) >>> 0;
+  }
+  return out;
+}
+
 /** a field of `cols` x `rows` cells rotating through `names` */
 export function createField(
   cols: number,
@@ -407,8 +455,13 @@ export function createField(
   seed: number,
   names: SceneName[] = SCENE_NAMES,
   floor = 0,
+  focus?: Focus,
 ): Field {
   const aspect = cols / rows;
+  const weight = focus ? weigh(cols, rows, focus) : null;
+  let inkRamp = ramp(0);
+  let accentRamp = inkRamp;
+  let rampOf = [0, 0];
   const order = [...names];
   const start = seed % order.length;
   const made = order.map((name) => SCENES[name](seed, aspect));
@@ -417,6 +470,11 @@ export function createField(
     cols,
     rows,
     paint(buf, t, ink, accent, glow, tear = 2) {
+      if (weight && (rampOf[0] !== ink || rampOf[1] !== accent)) {
+        rampOf = [ink, accent];
+        inkRamp = ramp(ink);
+        accentRamp = ramp(accent);
+      }
       const k = Math.floor(t / HOLD);
       const lt = t - k * HOLD;
       const cur = at(k);
@@ -440,17 +498,26 @@ export function createField(
         const y = (j + 0.5) / rows;
         for (let i = 0; i < cols; i++) {
           const x = (i + 0.5 + sh) / rows;
+          const o = j * cols + i;
+          const w = weight ? weight.lit[o] : 1;
+          const lv = weight ? weight.level[o] : LEVELS - 1;
+          if (w === 0) {
+            buf[o] = 0;
+            continue;
+          }
           const next = !prev || BAYER8[j & 7][i & 7] < progress;
           const s = next ? cur : (prev as Scene);
           const sl = next ? lt : lt + HOLD;
-          let v = floor + s.b(x, y, t, sl);
+          let v = (floor + s.b(x, y, t, sl)) * w;
           if (glow) {
             const d = Math.hypot(i - glow.x, j - glow.y) / glow.r;
             if (d < 1) v += 0.25 * (1 - d) ** 1.5;
           }
-          const o = j * cols + i;
-          if (s.a && s.a(x, y, t, sl) > BAYER4[j & 3][i & 3]) buf[o] = accent;
-          else buf[o] = v > BAYER4[j & 3][i & 3] ? ink : 0;
+          if (s.a && s.a(x, y, t, sl) * w > BAYER4[j & 3][i & 3])
+            buf[o] = weight ? accentRamp[lv] : accent;
+          else if (v > BAYER4[j & 3][i & 3])
+            buf[o] = weight ? inkRamp[lv] : ink;
+          else buf[o] = 0;
         }
       }
     },

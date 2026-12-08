@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import {
   createField,
   type Field,
+  type Focus,
   pack,
   type SceneName,
   visitSeed,
@@ -14,6 +15,11 @@ import "./scene.css";
 const INK = pack(154, 156, 163);
 const SIGNAL = pack(255, 212, 4);
 const REACH = 120; // px around the cursor that lift the dots
+
+/** Thin the dots out away from an element's centre (see `Focus`). */
+export type FocusOn = Omit<Focus, "x" | "y"> & {
+  target: () => Element | null;
+};
 
 type Nav = Navigator & { connection?: { saveData?: boolean } };
 
@@ -26,6 +32,7 @@ export function DitherScene({
   mask = "radial",
   interactive = true,
   floor = 0,
+  focus,
 }: {
   className?: string;
   /** css px per dot */
@@ -38,6 +45,8 @@ export function DitherScene({
   interactive?: boolean;
   /** dots lit everywhere, 0..1: a texture under the scene */
   floor?: number;
+  /** strongest around an element, fading with distance; keep it stable */
+  focus?: FocusOn;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const names = scenes?.join();
@@ -85,7 +94,20 @@ export function DitherScene({
       canvas.height = rows;
       image = ctx.createImageData(cols, rows);
       buf = new Uint32Array(image.data.buffer);
-      field = createField(cols, rows, seed, list, floor);
+      const at = focus?.target()?.getBoundingClientRect();
+      const box = canvas.getBoundingClientRect();
+      field = createField(
+        cols,
+        rows,
+        seed,
+        list,
+        floor,
+        focus && {
+          ...focus,
+          x: at ? (at.left + at.width / 2 - box.left) / box.width : 0.5,
+          y: at ? (at.top + at.height / 2 - box.top) / box.height : 0.5,
+        },
+      );
       draw();
     };
     size();
@@ -149,7 +171,7 @@ export function DitherScene({
       document.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", run);
     };
-  }, [cell, fps, names, interactive, floor]);
+  }, [cell, fps, names, interactive, floor, focus]);
 
   return (
     <canvas
